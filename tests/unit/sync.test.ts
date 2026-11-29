@@ -164,7 +164,7 @@ describe('a failing replication reaches the sync state through the real events',
     await putNote('f.md', 'cannot leave');
     startSync();
     await until(() => syncState.value.status === 'error');
-    expect(syncState.value.error).toBe('Sync failed — will retry');
+    expect(syncState.value.error).toBe('Sync failed, will retry');
     expect(syncState.value.lastSynced).toBeUndefined();
   });
 
@@ -334,7 +334,7 @@ describe('push pacing, backoff and refused writes', () => {
     await wait(300); // several retries
     expect(syncState.value.error).toBe('Sync subscription ended');
     expect(lost).toBeLessThanOrEqual(1);
-    expect(describeSyncError({ status: 403 })).toBe('Sync failed — will retry');
+    expect(describeSyncError({ status: 403 })).toBe('Sync failed, will retry');
   });
   it('an oversized note is uploaded twice at most, not once per halving', async () => {
     __setSyncTiming({ debounce: 20, interval: 150, backoffBase: 20, skipBytes: 500 });
@@ -349,7 +349,7 @@ describe('push pacing, backoff and refused writes', () => {
     startSync();
     await until(async () => (await remoteDB.allDocs()).rows.length === 40);
     await until(() => syncState.value.status === 'error');
-    expect(giantUploads).toBe(2); // once in the batch, once alone — it was 8 with the batch halved down to 1
+    expect(giantUploads).toBe(2); // once in the batch, once alone, it was 8 with the batch halved down to 1
     // the next session knows already: the note is not sent again
     stopSync();
     startSync();
@@ -448,7 +448,7 @@ describe('request deadlines', () => {
     await until(() => syncState.value.status === 'synced');
   });
 
-  // 2026-11-14 (5th audit): a link that dropped every 40s never carried a 0.9MB batch — only a
+  // 2026-11-14 (5th audit): a link that dropped every 40s never carried a 0.9MB batch, only a
   // timed-out upload shrank the batch; a cut one went back on the ordinary backoff and was re-sent whole.
   it('an upload cut by the network twice in a row is sent in smaller batches, and gets through', async () => {
     __setSyncTiming({ debounce: 20, interval: 100, backoffBase: 10, skipBytes: 8 * 1024 * 1024 });
@@ -598,7 +598,7 @@ describe('request deadlines', () => {
       },
     }), { status: 200 }));
     const ok = await fetchWithDeadline(streamed(10, 30), 'https://x.test/db/_bulk_get', { method: 'POST', body: '{}' });
-    expect(await ok.text()).toBe('ab'.repeat(10)); // 300ms in all — past both deadlines, never idle for 60ms
+    expect(await ok.text()).toBe('ab'.repeat(10)); // 300ms in all, past both deadlines, never idle for 60ms
     await expect(fetchWithDeadline(streamed(2, 10, true), 'https://x.test/db/_bulk_get', { method: 'POST', body: '{}' })).rejects.toThrow();
   });
 

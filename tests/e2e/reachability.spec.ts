@@ -4,7 +4,7 @@ import { resetStorage } from './helpers/storage';
 const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:4173';
 
 // «닿지 않는 조작 0»: every control must be on screen, or reachable by scrolling something
-// the user can scroll, in each window size — and not covered by something else.
+// the user can scroll, in each window size, and not covered by something else.
 // What this caught when it was first run by hand (2026-11): a dozen conflict copies squeezed the
 // file tree to 8 px and pushed Trash/Login out of the sidebar; the context menu hung below the
 // window for the last notes of a long tree; on a phone the editor was 0 px wide.
@@ -27,7 +27,7 @@ function scan(scope: string): { n: number; unreachable: string[]; pageOverflowX:
     if (el.closest('.sidebar') && layout?.dataset.sidebar === 'closed') continue;
     if (el.closest('.backlinks-panel-wrapper') && layout?.dataset.backlinks === 'closed') continue;
     out.n++;
-    // scroll only what a user can scroll (overflow auto/scroll) — never the overflow:hidden boxes
+    // scroll only what a user can scroll (overflow auto/scroll), never the overflow:hidden boxes
     for (let p = el.parentElement; p; p = p.parentElement) {
       const ps = getComputedStyle(p);
       const er = el.getBoundingClientRect(), pr = p.getBoundingClientRect();
@@ -58,7 +58,7 @@ function scan(scope: string): { n: number; unreachable: string[]; pageOverflowX:
   return out;
 }
 
-/** A vault with a long tree, conflict copies and a full trash — through the app's own JSON import. */
+/** A vault with a long tree, conflict copies and a full trash, through the app's own JSON import. */
 function seedBackup(): string {
   const stamp = '2026-01-01T00:00:00.000Z';
   const doc = (id: string, content: string, extra: object = {}) =>

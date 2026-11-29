@@ -17,7 +17,7 @@
 .tree-item-icon { width: 16px; text-align: center; font-size: 12px; flex-shrink: 0; }
 .tree-item-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* «⋯»: the touch path to rename·duplicate·delete (no right click on touch, and iOS Safari sends no
-   `contextmenu` on a long press). Hidden where a pointer can hover — the desktop layout is unchanged. */
+   `contextmenu` on a long press). Hidden where a pointer can hover, the desktop layout is unchanged. */
 .tree-item-name { flex: 1 1 auto; min-width: 0; }
 .tree-item-more {
   display: none;
@@ -48,7 +48,7 @@
   font-size: 48px;
   font-weight: 800;
   color: var(--accent);
-  margin: 0 0 8px; /* h1 의 기본 위 여백을 지운다 — 예전 div 와 같은 자리 */
+  margin: 0 0 8px; /* h1 의 기본 위 여백을 지운다. 예전 div 와 같은 자리 */
   letter-spacing: -2px;
 }
 .sr-only {
@@ -182,7 +182,7 @@
   padding-top: 15vh;
   z-index: 100;
 }
-/* 낮은 창(노트북 720px·가로로 눕힌 휴대폰)에서 대화상자가 화면 아래로 잘리지 않게 한다 — 오버레이는
+/* 낮은 창(노트북 720px·가로로 눕힌 휴대폰)에서 대화상자가 화면 아래로 잘리지 않게 한다. 오버레이는
    스크롤되지 않으므로, 대화상자 높이를 남은 화면에 묶고 안쪽이 스크롤한다. */
 .search-overlay > * { max-height: calc(85vh - 16px); max-height: calc(85dvh - 16px); }
 .search-dialog {

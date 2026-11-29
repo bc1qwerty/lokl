@@ -54,7 +54,7 @@ async function typeAndForceSave(page: Page, text: string) {
 
   // Wait for save to complete: poll until isDirty is false via the save
   // indicator, or simply wait enough time for the synchronous putNote to finish.
-  // The Ctrl+S path calls putNote directly (no debounce) — 1 500 ms is generous.
+  // The Ctrl+S path calls putNote directly (no debounce), 1 500 ms is generous.
   await page.waitForTimeout(1_500);
 }
 
@@ -97,7 +97,7 @@ test('create → edit → save → reload, content survives', async ({ page }) =
 // The ConflictPanel test lived here and injected a doc through raw IndexedDB,
 // guessing at PouchDB's object store layout. The guess was wrong for the
 // adapter in use, so it hit its own test.skip() on every run. It now produces a
-// real conflict copy with two tabs — see data-safety.spec.ts.
+// real conflict copy with two tabs, see data-safety.spec.ts.
 
 // ─── TEST 3: rapid-fire 10 edits, all persist without lock errors ─────────
 //
@@ -118,7 +118,7 @@ test('rapid-fire 10 edits, all persist without lock errors', async ({ page }) =>
   const editor = page.locator('.cm-content');
   await editor.click();
 
-  // Type 10 lines rapidly — no artificial pause between them
+  // Type 10 lines rapidly, no artificial pause between them
   const lines: string[] = [];
   for (let i = 1; i <= 10; i++) {
     const line = `rapid-fire-line-${i}-marker`;
@@ -127,7 +127,7 @@ test('rapid-fire 10 edits, all persist without lock errors', async ({ page }) =>
     await page.keyboard.press('Enter');
   }
 
-  // Force-save with Ctrl+S — triggers immediate putNote() bypassing debounce
+  // Force-save with Ctrl+S, triggers immediate putNote() bypassing debounce
   await page.keyboard.press('Control+s');
   await page.waitForTimeout(1_500);
 

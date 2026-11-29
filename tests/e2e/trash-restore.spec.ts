@@ -54,7 +54,7 @@ async function deleteViaSidebar(page: Page, displayName: string) {
 
 /**
  * Expand the TrashPanel by clicking its toggle button.
- * The button text is "Trash (N)" — it only opens when N > 0.
+ * The button text is "Trash (N)", it only opens when N > 0.
  */
 async function openTrashPanel(page: Page) {
   const toggle = page.locator('.trash-toggle');

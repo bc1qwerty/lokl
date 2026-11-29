@@ -48,7 +48,7 @@ test('an edit is saved by the debounce alone and survives a reload', async ({ pa
   page.on('dialog', async (d) => { dialogs++; await d.accept(); });
   await page.reload();
   await expect(page.locator('.sidebar')).toBeVisible({ timeout: 10_000 });
-  expect(dialogs, 'beforeunload fired — the note was still dirty').toBe(0);
+  expect(dialogs, 'beforeunload fired, the note was still dirty').toBe(0);
   await openNote(page, 'auto-note');
   await expect(page.locator('.cm-content')).toContainText('autosaved text 7c1e', { timeout: 8_000 });
 });
@@ -126,7 +126,7 @@ test('steady typing is written to storage while the user is still typing', async
   await createNote(page, 'steady');
   const editor = page.locator('.cm-content');
   await editor.click();
-  // ~10 s with a key every 250 ms — never idle long enough for the debounce
+  // ~10 s with a key every 250 ms, never idle long enough for the debounce
   const typing = editor.pressSequentially('k'.repeat(40), { delay: 250 });
   await page.waitForTimeout(7500);
   const mid = await storedRevisions(page, 'steady.md');

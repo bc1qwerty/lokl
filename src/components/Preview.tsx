@@ -27,7 +27,7 @@ export function Preview({ onNavigate }: Props) {
 
   // 🔴 This was a listener attached in an effect to the pane's ref. The pane with
   //    the ref only exists once a note is open, the effect ran once at mount (no
-  //    note yet) and never again — so clicking a [[wiki-link]] in the preview did
+  //    note yet) and never again, so clicking a [[wiki-link]] in the preview did
   //    nothing at all unless the view mode had been toggled since. Bind it in JSX.
   function handleClick(e: MouseEvent) {
     const link = (e.target as HTMLElement).closest('[data-wikilink]') as HTMLElement | null;

@@ -42,7 +42,7 @@ import { SettingsPanel } from './components/SettingsPanel';
 import { ToastContainer } from './components/Toast';
 import { toast } from './lib/toast';
 
-// 편집기(CodeMirror 묶음 ~180KB)는 파일을 처음 열 때 받는다 — 정적 import 일 때는 파일을 열기 전 환영
+// 편집기(CodeMirror 묶음 ~180KB)는 파일을 처음 열 때 받는다. 정적 import 일 때는 파일을 열기 전 환영
 // 화면에서도 받았다(2026-11-12, 첫 로딩의 쓰지 않는 JS ~200KB).
 // 🔴 그 묶음을 못 받으면(첫 방문 직후 오프라인, 배포로 옛 해시 파일이 사라짐) lazy 가 던지고, 오류 경계가 없어
 //    화면 전체가 말없이 죽었다(본문 빈 화면, New File 도 안 열림). 실패는 안내 컴포넌트로 받아 앱은 살려 둔다.
@@ -72,7 +72,7 @@ interface NameDialogProps {
 }
 
 // New File / Rename. Focus is moved in by useDialog: the `autofocus` attribute only works for the
-// first dialog of a page load, so the "+" button kept the focus and typing went nowhere — or, opened
+// first dialog of a page load, so the "+" button kept the focus and typing went nowhere, or, opened
 // by Ctrl+N from the editor, straight into the open note.
 function NameDialog({ title, placeholder, confirm, value, select, onInput, onConfirm, onClose }: NameDialogProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -99,7 +99,7 @@ function NameDialog({ title, placeholder, confirm, value, select, onInput, onCon
 }
 
 // After a rename or a delete done from the keyboard the row the focus came from is gone and the focus
-// fell to <body>: the next Tab started from the top of the page. Put it back on the tree — unless the
+// fell to <body>: the next Tab started from the top of the page. Put it back on the tree, unless the
 // focus went somewhere on purpose (the editor of the renamed note, a dialog).
 function refocusTree(path?: string) {
   requestAnimationFrame(() => {
@@ -133,7 +133,7 @@ export function App() {
     sweepTrash().catch(e => console.error('sweepTrash failed:', e)).then(() => compactOnce());
     const stop = startQuotaMonitor();
     const stopSyncController = initSyncController();
-    // Check if DB has any notes — skip WelcomeScreen if so
+    // Check if DB has any notes, skip WelcomeScreen if so
     getDB().info().then((info) => {
       if (info.doc_count > 0) {
         loadNotes();
@@ -163,7 +163,7 @@ export function App() {
       fileTree.value = buildFileTree(notes);
       clearIndex();
       for (const note of notes) indexFile(note._id, note.content);
-      // one pass — one updateLinksForFile() per note rebuilt every backlink each time (O(n²) at startup)
+      // one pass, one updateLinksForFile() per note rebuilt every backlink each time (O(n²) at startup)
       setAllLinks(notes);
       vault.value = { mode: 'pouchdb', name: 'lokl' };
     } catch (e: any) {
@@ -182,7 +182,7 @@ export function App() {
     let settle: ReturnType<typeof setTimeout> | undefined;
     let burstStart = 0;
     // Tree, links, backlinks and tags follow the feed once a burst settles
-    // (400 ms quiet, or every 2 s while changes keep coming — a long import).
+    // (400 ms quiet, or every 2 s while changes keep coming, a long import).
     // 🔴 This used to read every note (allDocs) on EVERY change, twice, and
     //    re-resolve every link with it: typing froze for 0.3–1.2 s after each
     //    autosave in a 1,500–3,000-note vault. Now the note list is read only
@@ -214,7 +214,7 @@ export function App() {
       }).catch((e) => console.error('reindex failed:', e));
     };
     const watcher = watchChanges((doc) => {
-      // Search, backlinks and tags follow the feed too — notes that came in by sync
+      // Search, backlinks and tags follow the feed too, notes that came in by sync
       // or import were in the tree but not findable until a reload.
       indexChange(doc);
       if (typeof doc.updatedAt === 'string') touched.set(doc._id, doc.updatedAt);
@@ -239,11 +239,11 @@ export function App() {
     try {
       if (path === currentFilePath.value) { await settleOpenNote(); return; }
       // Unsaved edits belong to the note being left. If they can't be saved, stay on it rather
-      // than drop them. The target is read AFTER the settle — read before it, a sync landing
+      // than drop them. The target is read AFTER the settle, read before it, a sync landing
       // during the settle left the editor on a stale text and revision. Nothing is awaited between
       // the last check and showNote, so no keystroke can fall in between; one typed during the
       // read sends us round again.
-      // (With no note open there is nothing to lose — never let leftover text block opening one.)
+      // (With no note open there is nothing to lose, never let leftover text block opening one.)
       let note: Awaited<ReturnType<typeof getNote>> = null;
       for (let round = 0; ; round++) {
         if (currentFilePath.value && !(await settleOpenNote())) return;
@@ -297,7 +297,7 @@ export function App() {
     const typedPath = normalizeNotePath(name);
     if (!typedPath) { toast.error(tf(t.value.msg.notUsableName, { name })); return; }
     // A note imported from a Mac folder may carry the same name in another Unicode form (NFD);
-    // it is the same note to the eye — open it instead of creating a twin.
+    // it is the same note to the eye, open it instead of creating a twin.
     // Both spellings in the vault already: the one typed is the one meant.
     const twin = allFilePaths.value.includes(typedPath) ? undefined : allFilePaths.value.find((p) => nfc(p) === typedPath);
     const path = twin ?? withExistingFolders(typedPath, allFilePaths.value);
@@ -324,7 +324,7 @@ export function App() {
 
   // Daily note
   const handleDailyNote = useCallback(async () => {
-    // Local date, not toISOString (UTC) — a KST user before 09:00 would get
+    // Local date, not toISOString (UTC), a KST user before 09:00 would get
     // yesterday's note.
     const d = new Date();
     const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -421,7 +421,7 @@ export function App() {
     try {
       const note = await getNote(path);
       if (!note) return;
-      // Never land on an existing note — "X copy" may already be one.
+      // Never land on an existing note, "X copy" may already be one.
       let newPath = `${dir}${name} copy.md`;
       for (let n = 2; await getNote(newPath); n++) newPath = `${dir}${name} copy ${n}.md`;
       await putNote(newPath, note.content);
@@ -504,7 +504,7 @@ export function App() {
     return () => window.removeEventListener('beforeunload', onBeforeUnload);
   }, []);
 
-  // Storage failed to open — showing WelcomeScreen here would look like data
+  // Storage failed to open, showing WelcomeScreen here would look like data
   // loss and invite a re-import onto a broken DB.
   if (dbError.value) {
     const m = t.value.msg;
@@ -521,7 +521,7 @@ export function App() {
 
   // Show welcome screen until PouchDB is initialized (vault set by loadNotes)
   if (!vault.value) {
-    // The import outcome (skipped files, nothing found, a failure) is reported by toast — it must be visible here too.
+    // The import outcome (skipped files, nothing found, a failure) is reported by toast, it must be visible here too.
     return <><WelcomeScreen onLoadComplete={loadNotes} /><ToastContainer /></>;
   }
 
@@ -541,7 +541,7 @@ export function App() {
       </Sidebar>
 
       <main class="main-content">
-        {/* 페이지 제목(axe page-has-heading-one) — 보이는 제목은 사이드바의 금고 이름(h2)이다. */}
+        {/* 페이지 제목(axe page-has-heading-one), 보이는 제목은 사이드바의 금고 이름(h2)이다. */}
         <h1 class="sr-only">Lokl</h1>
         <div style="display:flex; flex-direction:column; flex:1; min-width:0; overflow:hidden">
           <TabBar onTabClick={handleTabClick} onTabClose={handleTabClose} />

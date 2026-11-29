@@ -79,7 +79,7 @@ describe('change feed keeps search and links current', () => {
   });
 
   // The note list is read asynchronously. A change that lands after the batch
-  // was taken must wait for its own round — it must not be swallowed.
+  // was taken must wait for its own round, it must not be swallowed.
   it('a change reported while the note list was being read is kept for the next round', async () => {
     await putNote('a.md', 'x');
     await feed('a.md');

@@ -47,7 +47,7 @@ describe('autosave', () => {
   });
 
   // 2026-11-14: every keystroke re-armed the debounce, so text typed without a pause of `delay`
-  // was never written — a minute of typing was one crash away from gone.
+  // was never written, a minute of typing was one crash away from gone.
   it('steady typing is saved within the max wait even without a pause', async () => {
     stop();
     stop = startAutosave(200, undefined, undefined, 250);
@@ -89,7 +89,7 @@ describe('autosave', () => {
     expect((await getDB().get('a.md'))._rev.startsWith('2-')).toBe(true);
   });
 
-  // The old timer wrote `currentFileContent` to the path captured earlier —
+  // The old timer wrote `currentFileContent` to the path captured earlier,
   // after a switch that is the other note's text.
   it('switching notes right after an edit does not write the new note over the old one', async () => {
     await putNote('aaa.md', 'A0');
@@ -199,7 +199,7 @@ describe('autosave', () => {
     db.put = (...a: unknown[]) => (failures-- > 0 ? Promise.reject(new Error('disk says no')) : realPut(...a));
     try {
       currentFileContent.value = 'must survive';
-      // debounced save fails, retry 1 fails, retry 2 lands — no further input
+      // debounced save fails, retry 1 fails, retry 2 lands, no further input
       await until(async () => (await getNote('n.md'))?.content === 'must survive', 4000);
       await until(() => !isDirty.value);
       expect(failures).toBeLessThan(0);
@@ -212,7 +212,7 @@ describe('autosave', () => {
 });
 
 describe('the device is out of space', () => {
-  // PouchDB reports a full disk as indexed_db_went_bad / reason QuotaExceededError — neither
+  // PouchDB reports a full disk as indexed_db_went_bad / reason QuotaExceededError, neither
   // `name === QuotaExceededError` nor status 507, which is all the old check looked for.
   it('says so truthfully, keeps the text in the editor and keeps retrying', async () => {
     stop();
@@ -223,7 +223,7 @@ describe('the device is out of space', () => {
     const realPut = db.put.bind(db);
     let full = true;
     db.put = (...a: unknown[]) => (full
-      // (the real name is indexed_db_went_bad, which also reopens the handle — the mock lives on this one)
+      // (the real name is indexed_db_went_bad, which also reopens the handle, the mock lives on this one)
       ? Promise.reject({ name: 'unknown_error', status: 500, reason: 'QuotaExceededError', message: 'unknown' })
       : realPut(...a));
     try {
@@ -262,7 +262,7 @@ describe('the device runs out of space and another write notices first', () => {
       await until(() => toasts.value.some(t => /out of storage space/.test(t.message)), 4000);
       await until(() => n >= 4, 4000);
       expect(toasts.value.filter(t => /out of storage space/.test(t.message))).toHaveLength(1);
-      expect(toasts.value).toHaveLength(2); // the first failure's own toast, then the reason — nothing per retry
+      expect(toasts.value).toHaveLength(2); // the first failure's own toast, then the reason, nothing per retry
     } finally {
       db.put = realPut;
     }

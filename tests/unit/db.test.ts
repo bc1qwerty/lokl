@@ -74,7 +74,7 @@ describe('conflict resolution', () => {
   it('resolveConflict creates a sibling with conflictOf and removes the losing rev', async () => {
     await putNote('p.md', 'mine');
     const winningDoc = await getDB().get('p.md');
-    // Force a competing rev — same _id, no _rev, new_edits:false
+    // Force a competing rev, same _id, no _rev, new_edits:false
     await getDB().bulkDocs([{
       _id: 'p.md',
       _rev: '1-aabbccddeeff00112233445566778899',
@@ -135,7 +135,7 @@ describe('conflict resolution', () => {
     const losingRev = winning._conflicts[0] as string;
 
     const siblingIds = await resolveConflict('r.md');
-    // No local timestamp in the id — every client computes this exact id.
+    // No local timestamp in the id, every client computes this exact id.
     expect(siblingIds).toEqual([`r (conflict-${losingRev}).md`]);
   });
 });
@@ -190,7 +190,7 @@ describe('trash + sweeper', () => {
   });
 
   // One read: the removal is pinned to the revision whose `trashed` flag was
-  // checked. Before, the flag was read, then the note was read again and removed —
+  // checked. Before, the flag was read, then the note was read again and removed,
   // a restore landing in between wiped a live note.
   it('purgeTrashed leaves a note that is restored between the check and the removal', async () => {
     await putNote('t.md', 'precious');

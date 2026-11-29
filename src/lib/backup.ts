@@ -3,7 +3,7 @@ import { appError } from './error-text';
 import { contentHash } from './note-path';
 import type { NoteDoc } from './db';
 
-// Raw existence check that includes trashed/deleted docs — getNote()
+// Raw existence check that includes trashed/deleted docs, getNote()
 // filters them out, which would let us re-import on top of a trashed
 // row and trigger a PouchDB rev conflict.
 async function rawExists(id: string): Promise<boolean> {
@@ -43,7 +43,7 @@ export async function exportJSON(): Promise<Blob> {
  * Export visible markdown files (excludes trashed + conflict siblings) to a ZIP.
  */
 export async function exportZIP(): Promise<Blob> {
-  // Loaded on demand — only this export needs it (~95KB out of the main bundle).
+  // Loaded on demand, only this export needs it (~95KB out of the main bundle).
   const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   const result = await getDB().allDocs({ include_docs: true });
@@ -94,7 +94,7 @@ export async function importJSON(blob: Blob): Promise<{ imported: number; confli
     const { _rev: _, ...payloadDoc } = note as NoteDoc & { _rev?: string };
     const exists = await rawExists(note._id);
     if (!exists) {
-      // Preserve every field from the backup — trashed/trashedAt/tags/
+      // Preserve every field from the backup, trashed/trashedAt/tags/
       // links/title/createdAt/conflictOf round-trip with full fidelity.
       await getDB().put(payloadDoc);
       imported++;

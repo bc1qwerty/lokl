@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-// One note that could not be resolved used to end the whole pass — the notes after it
+// One note that could not be resolved used to end the whole pass, the notes after it
 // stayed in conflict until some later change happened to start another pass.
 const calls: string[] = [];
 let failures: Record<string, { status?: number; times: number }> = {};
@@ -38,7 +38,7 @@ describe('conflict resolve pass', () => {
     err.mockRestore();
   });
 
-  it('looks again after a 404/409 — another device settled that branch first', async () => {
+  it('looks again after a 404/409, another device settled that branch first', async () => {
     pendingConflicts = [['a.md', 'b.md'], ['b.md'], []];
     failures = { 'a.md': { status: 409, times: 1 }, 'b.md': { status: 404, times: 1 } };
     await resolveAllConflicts();
@@ -68,7 +68,7 @@ describe('conflict resolve pass', () => {
     expect(warnings()).toBe(1);
     stuck();
     await resolveAllConflicts();
-    expect(warnings()).toBe(1);        // still the same stretch — no second toast
+    expect(warnings()).toBe(1);        // still the same stretch, no second toast
 
     pendingConflicts = [[]];
     failures = {};

@@ -6,7 +6,7 @@ const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:4173';
 // Each test here is an interleaving that once lost or corrupted a note:
 // typing while a save is in flight, a rename/delete racing the debounce,
 // another tab removing the open note, a save that fails. None of them press
-// Ctrl+S — the debounce is the thing under test.
+// Ctrl+S, the debounce is the thing under test.
 
 async function freshStart(page: Page) {
   await page.goto(BASE_URL);
@@ -59,7 +59,7 @@ async function reloadClean(page: Page) {
   await page.reload();
   await ready(page);
   page.off('dialog', onDialog);
-  expect(prompts, 'beforeunload fired — something was still unsaved').toBe(0);
+  expect(prompts, 'beforeunload fired, something was still unsaved').toBe(0);
 }
 
 async function openSecondTab(context: BrowserContext): Promise<Page> {
@@ -89,7 +89,7 @@ test('text typed while a save is in flight is neither erased from the editor nor
     new MutationObserver(() => {
       const saving = (document.querySelector('.toolbar')?.textContent ?? '').includes('Saving');
       if (saving && w.__armed) {
-        w.__armed = false; // once per round — the injected text causes a save of its own
+        w.__armed = false; // once per round, the injected text causes a save of its own
         w.__injected++;
         (document.querySelector('.cm-content') as HTMLElement).focus();
         document.execCommand('insertText', false, `<S${w.__injected}>`);
@@ -102,7 +102,7 @@ test('text typed while a save is in flight is neither erased from the editor nor
     await page.locator('.cm-content').pressSequentially(`r${round} `, { delay: 10 });
     await expect.poll(() => page.evaluate(() => (window as unknown as { __injected: number }).__injected), { timeout: 8_000 })
       .toBe(round);
-    // Right after the save completes — this is when the editor used to be
+    // Right after the save completes, this is when the editor used to be
     // reset to the snapshot the save had started with.
     await page.waitForTimeout(150);
     expect(await editorText(page)).toContain(`<S${round}>`);
@@ -157,7 +157,7 @@ test('deleting a note right after typing in it does not bring it back', async ({
   await type(page, 'last words');
 
   // confirm() is answered late, so the debounce is long overdue when the
-  // delete proceeds — it used to fire after the delete and recreate the note.
+  // delete proceeds, it used to fire after the delete and recreate the note.
   page.once('dialog', async (d) => { await new Promise((r) => setTimeout(r, 1_500)); await d.accept(); });
   await treeItem(page, 'doomed').click({ button: 'right' });
   await page.locator('.context-menu-item.danger').click();
@@ -233,8 +233,8 @@ test('a note trashed in another tab closes here without an error', async ({ cont
 });
 
 // Two ways storage fails in the field:
-//  'abort' — the write's transaction is aborted (what a full disk does);
-//  'dead'  — the connection itself dies; PouchDB calls it a "global failure"
+//  'abort', the write's transaction is aborted (what a full disk does);
+//  'dead' , the connection itself dies; PouchDB calls it a "global failure"
 //            and every later call on that handle throws.
 for (const mode of ['abort', 'dead'] as const) {
   test(`a save that fails (${mode}) keeps the text and lands by itself once storage works again`, async ({ page }) => {
@@ -298,7 +298,7 @@ test('an edit made elsewhere while typing here is kept as a conflict copy and sh
   // the copy holds the other tab's text; the note itself holds one of the two, whole
   await page.locator('.conflict-open').first().click();
   // Opening is asynchronous: read the editor only once the copy's tab is the active one
-  // (reading right after the click returned the note that was still on screen — a flaky pass/fail).
+  // (reading right after the click returned the note that was still on screen, a flaky pass/fail).
   await expect(page.locator('.tab-item.active')).toHaveAttribute('title', /^contested \(conflict-/);
   const copy = await editorText(page);
   await page.locator('.conflict-open-orig').first().click();

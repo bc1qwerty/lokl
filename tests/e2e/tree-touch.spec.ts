@@ -39,7 +39,7 @@ async function tabStopsInside(page: Page, selector: string, n: number): Promise<
   return hits;
 }
 
-test('a closed sidebar is out of the tab order — desktop and phone drawer', async ({ page }) => {
+test('a closed sidebar is out of the tab order, desktop and phone drawer', async ({ page }) => {
   await freshStart(page);
   await create(page, 'one');
   await create(page, 'two');

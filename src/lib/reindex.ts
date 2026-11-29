@@ -38,7 +38,7 @@ export function takeChanges(): ChangeBatch {
 
 /**
  * True when the batch adds or removes a note the file tree does not reflect
- * yet — only then does the caller have to read the note list again.
+ * yet, only then does the caller have to read the note list again.
  * An ordinary save changes neither, and re-reading every note after each one
  * (allDocs over the whole vault) was most of the cost of typing in a big vault.
  */
@@ -55,10 +55,10 @@ export function treeIsStale(batch: ChangeBatch): boolean {
  * Bring links, backlinks and tags up to date with a batch. Only the reported
  * notes are parsed again; when a note appeared or vanished, every stored link
  * is resolved again (a link written before its target arrived has to be looked
- * at again) — without re-reading any content.
+ * at again), without re-reading any content.
  * Pass `notes` when the file tree was just rebuilt from them: the index is then
  * also reconciled against that list. The list must have been read AFTER the
- * batch was taken — otherwise a note removed in the batch comes back from it.
+ * batch was taken, otherwise a note removed in the batch comes back from it.
  * Call after the file tree (and with it the list of paths) is current.
  */
 export function refreshLinks(batch: ChangeBatch = takeChanges(), notes?: NoteDoc[]): void {

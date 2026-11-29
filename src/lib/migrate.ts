@@ -11,11 +11,11 @@ export function isNativeSupported(): boolean {
 
 export interface ImportReport {
   imported: number;
-  /** Already in the vault with the same text — nothing to do (a re-run after an interrupted import). */
+  /** Already in the vault with the same text, nothing to do (a re-run after an interrupted import). */
   unchanged: number;
   /** A note of that name already exists with different text: the vault's note stays, the file is kept as a conflict copy. */
   conflicts: Array<{ path: string; keptAs: string }>;
-  /** Files that could not be stored, with the reason — never dropped silently. */
+  /** Files that could not be stored, with the reason, never dropped silently. */
   skipped: Array<{ path: string; reason: string }>;
   /** Files stored under another id because the original one cannot be a note id. */
   renamed: Array<{ from: string; to: string }>;
@@ -73,7 +73,7 @@ export function rememberInterruptedToast(id: string): void {
 }
 
 let importsRunning = 0;
-/** True while a folder import is writing — the page should not be closed. */
+/** True while a folder import is writing, the page should not be closed. */
 export function importRunning(): boolean {
   return importsRunning > 0;
 }
@@ -115,8 +115,8 @@ async function importFiles(
   // Conflict copies an earlier run already left behind (so a re-run does not add them again).
   const alreadyKept = new Set<string>();
   // Notes an earlier version imported from a Mac folder keep their decomposed (NFD) ids. Looked up
-  // by the composed id alone they read as "not there", and running the import again — the way to
-  // finish an interrupted one — made a second copy of every note.
+  // by the composed id alone they read as "not there", and running the import again, the way to
+  // finish an interrupted one, made a second copy of every note.
   const byNfc = new Map<string, string>();
   for (const row of (await getDB().allDocs({ include_docs: true })).rows) {
     const d = row.doc as NoteDoc | undefined;
@@ -156,7 +156,7 @@ async function importFiles(
           const keptAs = `${id.replace(/\.md$/, '')} (conflict-import-${contentHash(content)}).md`;
           const kept = await rawGet(keptAs);
           if (kept) {
-            // Already kept by an earlier run or another device — or since edited or binned by
+            // Already kept by an earlier run or another device, or since edited or binned by
             // the user. Either way it is theirs now; never write over it.
             report.unchanged++;
           } else {
@@ -211,7 +211,7 @@ export function describeImport(r: ImportReport): string {
   return parts.join(' ');
 }
 
-/** Show the outcome — always: a partial import used to look complete. */
+/** Show the outcome, always: a partial import used to look complete. */
 export function announceImport(report: ImportReport): void {
   const summary = describeImport(report);
   if (report.skipped.length) toast.error(summary);

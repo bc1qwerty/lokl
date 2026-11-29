@@ -77,7 +77,7 @@ describe('migrate.importFromFSAA', () => {
     ]);
     expect((await getNote('-index.md'))?.content).toBe('INDEX');
     expect((await getNote('-templates/daily.md'))?.content).toBe('TPL');
-    // only the start of the id is reserved — nested underscores stay as they are
+    // only the start of the id is reserved, nested underscores stay as they are
     expect((await getNote('notes/_inner.md'))?.content).toBe('INNER');
     expect((await getNote('z.md'))?.content).toBe('Z');
     expect(describeImport(report)).toContain('_index.md → -index.md');
@@ -131,7 +131,7 @@ describe('migrate.importFromFSAA into a vault that already has notes', () => {
     expect(report.conflicts.map((c) => c.path)).toEqual(['n1.md']);
     expect(report.skipped).toEqual([]);
 
-    // the vault's note is untouched — same revision, same text
+    // the vault's note is untouched, same revision, same text
     expect((await getDB().get('n1.md'))._rev).toBe(rev);
     expect((await getNote('n1.md'))?.content).toBe('written in the app');
     // the folder's text is there too, as a conflict copy the panel shows

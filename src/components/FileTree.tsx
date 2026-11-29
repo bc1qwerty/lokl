@@ -20,7 +20,7 @@ function rowsOf(tree: Element | null): HTMLElement[] {
 /**
  * One tab stop for the whole tree (roving tabindex). Every row used to be a tab stop: with 30 notes
  * it took 51 presses of Tab to reach the editor. Rows render with tabindex -1; this keeps exactly one
- * of them at 0 — the row that last had the focus, else the open note, else the first row — as rows
+ * of them at 0, the row that last had the focus, else the open note, else the first row, as rows
  * come and go (folders opening, notes created, renamed, removed).
  */
 export function useRovingTree(ref: RefObject<HTMLElement>): void {
@@ -29,7 +29,7 @@ export function useRovingTree(ref: RefObject<HTMLElement>): void {
     if (!tree) return;
     let last: string | null = null;
     // The row that has the focus right now. A re-sort ("Sort by: Modified" after a save) moves rows in
-    // the DOM, and a moved element silently loses the focus — a keyboard user in the tree was dropped
+    // the DOM, and a moved element silently loses the focus, a keyboard user in the tree was dropped
     // to <body>. The browser reports that like any other blur (focusout, nothing gaining the focus), so
     // the row is remembered for a moment after such a blur: tree changed + focus on <body> right after
     // = it was taken away, not given up.
@@ -58,7 +58,7 @@ export function useRovingTree(ref: RefObject<HTMLElement>): void {
     const onFocusOut = (e: FocusEvent) => {
       clearTimeout(release);
       if (e.relatedTarget) held = null;                       // the focus went somewhere on purpose
-      else release = setTimeout(() => { held = null; }, 100);  // maybe a moved row — sync() decides
+      else release = setTimeout(() => { held = null; }, 100);  // maybe a moved row, sync() decides
     };
     sync();
     const mo = new MutationObserver(sync);

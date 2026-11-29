@@ -25,7 +25,7 @@ describe('markdown link indexing', () => {
   });
 
   it('does not record wikilinks for unknown targets', () => {
-    // No files registered — resolveWikiLink returns null for all
+    // No files registered, resolveWikiLink returns null for all
     updateLinksForFile('a.md', 'see [[missing]]');
 
     const links = wikilinksIndex.value.get('a.md');

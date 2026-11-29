@@ -3,14 +3,14 @@
 //  - PouchDB rejects any id that begins with "_" (reserved for _design, _local…).
 //  - "/lead", "trail/", "x/../y" used to become ids verbatim ("/lead.md", "trail/.md").
 
-/** A leading "_" cannot be stored. It is swapped for "-" — a visible, stable rule the UI reports. */
+/** A leading "_" cannot be stored. It is swapped for "-", a visible, stable rule the UI reports. */
 export function safeNoteId(path: string): string {
   return path.replace(/^_+/, (m) => '-'.repeat(m.length));
 }
 
 /**
  * One spelling for comparisons. A file name from a Mac folder arrives decomposed (NFD: "한" as three
- * jamo), what the keyboard types is composed (NFC) — the two look the same and never compared equal,
+ * jamo), what the keyboard types is composed (NFC), the two look the same and never compared equal,
  * so [[links]], quick open and a second "same" note all missed. New ids are stored NFC; ids already
  * stored NFD are left as they are and matched through this.
  */
@@ -62,7 +62,7 @@ export function withExistingFolders(id: string, existing: Iterable<string>): str
   return best + nfc(id).slice(nfc(best).length);
 }
 
-// cyrb53 — a short, stable, non-cryptographic hash; only has to tell texts apart within one note's copies.
+// cyrb53, a short, stable, non-cryptographic hash; only has to tell texts apart within one note's copies.
 export function contentHash(text: string): string {
   let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
   for (let i = 0; i < text.length; i++) {

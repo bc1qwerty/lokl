@@ -15,7 +15,7 @@ function setPaths(paths: string[]) {
   fileTree.value = paths.map((p): FileEntry => ({ kind: 'file', path: p, name: p.split('/').pop() || p }));
 }
 
-// Reference resolution — the original `paths.find` scans, plus the "_" fallback.
+// Reference resolution, the original `paths.find` scans, plus the "_" fallback.
 function refResolve(paths: string[], linkText: string): string | null {
   const scan = (target: string) => {
     const withExt = target.endsWith('.md') ? target : `${target}.md`;
@@ -68,7 +68,7 @@ beforeEach(() => {
 });
 
 describe('link resolution', () => {
-  it('resolves by exact path, by file name, by path suffix — in that order', () => {
+  it('resolves by exact path, by file name, by path suffix, in that order', () => {
     setPaths(['z/note.md', 'note.md', 'a/b/deep.md', 'x/deep.md']);
     expect(resolveWikiLink('note')).toBe('note.md');          // exact beats the earlier z/note.md
     expect(resolveWikiLink('deep')).toBe('a/b/deep.md');      // first by name
@@ -84,7 +84,7 @@ describe('link resolution', () => {
     expect(resolveWikiLink('SOLO')).toBe('solo.md');
     expect(resolveWikiLink('Todo')).toBe('Todo.md');   // exact
     expect(resolveWikiLink('todo')).toBe('todo.md');   // exact
-    expect(resolveWikiLink('TODO')).toBeNull();        // two candidates — do not guess
+    expect(resolveWikiLink('TODO')).toBeNull();        // two candidates, do not guess
   });
 
   it('[[Note#Heading]] opens the note; a note literally named with "#" still wins', () => {
@@ -125,7 +125,7 @@ describe('incremental index equals a full recompute', () => {
       let shown: string[] = [];
 
       for (let step = 0; step < 300; step++) {
-        // a burst of 1–4 changes, then one index update — as the change feed does
+        // a burst of 1–4 changes, then one index update, as the change feed does
         const changes = new Map<string, string | null>();
         for (let n = 1 + Math.floor(rand() * 4); n > 0; n--) {
           const id = `${pick(NAMES)}.md`;
@@ -137,7 +137,7 @@ describe('incremental index equals a full recompute', () => {
             if (!notes.has(to)) { const c = notes.get(id)!; notes.delete(id); notes.set(to, c); changes.set(id, null); changes.set(to, c); }
           } else { const c = body(); notes.set(id, c); changes.set(id, c); }
         }
-        // The tree is rebuilt only when a note appeared or vanished — an edit-only
+        // The tree is rebuilt only when a note appeared or vanished, an edit-only
         // burst keeps the same path list, and must take the incremental branch.
         const now = paths();
         if (now.join('\n') !== shown.join('\n')) { shown = now; setPaths(now); }

@@ -50,7 +50,7 @@ function addUnique(m: Map<string, string | null>, key: string, path: string): vo
 }
 
 function buildResolver(paths: string[]): Resolver {
-  // Keys are NFC (what a keyboard types); values are the ids as stored — an id imported from a
+  // Keys are NFC (what a keyboard types); values are the ids as stored, an id imported from a
   // Mac folder before ids were normalised is NFD and still has to be found.
   const exact = new Map<string, string>();
   const byName = new Map<string, string>();
@@ -97,7 +97,7 @@ function resolveTarget(r: Resolver, target: string): string | null {
   const hit = lookup(r, target);
   if (hit) return hit;
   // A note whose name began with "_" is stored with "-" instead (PouchDB cannot
-  // hold "_" ids). Links written against the old name — [[_index]] — must keep working.
+  // hold "_" ids). Links written against the old name, [[_index]], must keep working.
   const safe = safeNoteId(target);
   const viaSafe = safe !== target ? lookup(r, safe) : null;
   // Exact spelling always wins; a different-case spelling resolves only when exactly one note matches.
@@ -162,7 +162,7 @@ export function extractTags(content: string): string[] {
 
 // What each note says, kept apart from what it resolves to: a link is resolved
 // against the list of existing notes, so when that list changes every note has
-// to be resolved again — from here, without reading any note content again.
+// to be resolved again, from here, without reading any note content again.
 const rawLinks = new Map<string, string[]>();
 const fileTags = new Map<string, string[]>();
 // The path list the stored resolutions were made against. If the file tree has
@@ -186,7 +186,7 @@ export interface LinkNote { _id: string; content: string }
 
 /**
  * Apply a batch of note changes (`null` = the note is gone) to the link, backlink
- * and tag indexes — one pass, signals assigned once.
+ * and tag indexes, one pass, signals assigned once.
  *
  * It used to be one updateLinksForFile() per note, each copying both maps and
  * rebuilding every backlink: O(n²) per change burst, and the change feed sent

@@ -58,7 +58,7 @@ test('New File turns awkward names into clean ids and never loses the note', asy
 });
 
 // Without a service worker: once it controls the page (clientsClaim) the editor chunk comes from the
-// precache and never fails — which is the point of it. This is the case where there is none yet
+// precache and never fails, which is the point of it. This is the case where there is none yet
 // (first visit, cache evicted) and the network drops.
 test.describe('no service worker', () => {
   test.use({ serviceWorkers: 'block' });
@@ -71,7 +71,7 @@ test.describe('no service worker', () => {
     const failed = page.locator('.editor-load-failed');
     await expect(failed).toBeVisible({ timeout: 10_000 });
     await expect(failed).toContainText('could not be loaded');
-    // the rest of the app still answers — it used to be a blank, dead screen
+    // the rest of the app still answers, it used to be a blank, dead screen
     await page.locator('.sidebar-action-btn').click();
     await expect(page.getByRole('heading', { name: 'New File' })).toBeVisible();
     await page.keyboard.press('Escape');
@@ -136,7 +136,7 @@ test('folder import brings in "_"-named files under a visible replacement and sa
   await withVault(page, { '_index.md': 'INDEX', '_templates/daily.md': 'TPL', 'a.md': 'A', 'sub/b.md': 'B', 'zzz.md': 'Z' });
   await page.getByRole('button', { name: 'Import from folder' }).click();
   await expect(page.locator('.sidebar')).toBeVisible({ timeout: 10_000 });
-  // every file is in — the import used to stop at the first "_" name and open a partial vault without a word
+  // every file is in, the import used to stop at the first "_" name and open a partial vault without a word
   await expect.poll(() => noteIds(page)).toEqual(['-index.md', '-templates/daily.md', 'a.md', 'sub/b.md', 'zzz.md']);
   const toast = page.locator('.toast', { hasText: 'Imported 5 files' });
   await expect(toast).toBeVisible();
@@ -258,8 +258,8 @@ test('"Delete forever" on a trash row names the note and asks first', async ({ p
 
 
 // A dialog taller than the window used to be cut off at the bottom with no way to scroll:
-// on a 720px-high laptop the last Settings buttons — "Import from folder", the one way to
-// finish an interrupted import — could not be reached with a mouse.
+// on a 720px-high laptop the last Settings buttons, "Import from folder", the one way to
+// finish an interrupted import, could not be reached with a mouse.
 for (const size of [{ width: 1280, height: 720 }, { width: 1280, height: 600 }, { width: 390, height: 600 }]) {
   test(`every Settings control can be reached at ${size.width}×${size.height}`, async ({ page }) => {
     await page.setViewportSize(size);
@@ -278,7 +278,7 @@ for (const size of [{ width: 1280, height: 720 }, { width: 1280, height: 600 }, 
       const el = controls.nth(i);
       if (!(await el.isVisible())) continue;
       await el.scrollIntoViewIfNeeded();
-      // really on screen and on top — not merely "in the DOM"
+      // really on screen and on top, not merely "in the DOM"
       const hit = await el.evaluate((node) => {
         const r = node.getBoundingClientRect();
         const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
@@ -290,7 +290,7 @@ for (const size of [{ width: 1280, height: 720 }, { width: 1280, height: 600 }, 
 }
 
 // 2026-11-14. Notes imported from a Mac folder before ids were normalised are stored decomposed (NFD).
-// Importing the same folder again — the documented way to finish an interrupted import — looked them
+// Importing the same folder again, the documented way to finish an interrupted import, looked them
 // up by the composed id, found nothing, and wrote every note a second time. And a rename inside such a
 // folder composed the folder part too, so the same folder showed up twice in the tree.
 test('a vault with decomposed (NFD) names: importing the folder again adds nothing, and a rename keeps one folder', async ({ page }, testInfo) => {

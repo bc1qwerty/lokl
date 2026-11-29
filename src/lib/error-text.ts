@@ -1,6 +1,6 @@
 import { t, tf } from '../i18n';
 
-// Errors this app throws itself carry a code, so what reaches a toast is in the user's language —
+// Errors this app throws itself carry a code, so what reaches a toast is in the user's language,
 // the English message stays for the console.
 export type AppErrorCode = 'DEST_EXISTS' | 'SOURCE_MISSING' | 'NAME_TAKEN' | 'BACKUP_INVALID' | 'BACKUP_BAD_NOTE';
 

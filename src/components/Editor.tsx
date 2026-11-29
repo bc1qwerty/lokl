@@ -95,12 +95,12 @@ export function Editor() {
 
   // Swap the document when a note is put into the editor (showNote sets path,
   // savedContent and currentFileContent together).
-  //  • The document mirrors currentFileContent — NOT savedContent: a finished
+  //  • The document mirrors currentFileContent, NOT savedContent: a finished
   //    save sets savedContent to the text as of when the save started, and
   //    copying that back here erased whatever was typed during the write.
   //  • A plain effect(), not useSignalEffect: that one waits for the next frame,
   //    and a keystroke landing in between went into the previous note's
-  //    document while currentFilePath already named the new note — the old
+  //    document while currentFilePath already named the new note, the old
   //    note's whole text was then saved under the new one.
   useEffect(() => effect(() => {
     const path = currentFilePath.value;
@@ -110,7 +110,7 @@ export function Editor() {
     if (!view || path === null) return;
     //  • Undo history never crosses notes. Switching used to be an ordinary
     //    transaction in one shared history: Cmd+Z right after opening a note
-    //    "undid" the switch — the previous note's text (or nothing) landed in
+    //    "undid" the switch, the previous note's text (or nothing) landed in
     //    this note and autosave wrote it. A different note gets a fresh state.
     if (path !== shownPath.current) {
       shownPath.current = path;

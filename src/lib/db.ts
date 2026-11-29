@@ -17,7 +17,7 @@ export interface NoteDoc {
   trashedAt?: string;
   // Conflict (A2/A3 uses)
   conflictOf?: string;
-  // Legacy soft-delete — migrated to `trashed` by B1's sweeper
+  // Legacy soft-delete, migrated to `trashed` by B1's sweeper
   deleted?: boolean;
 }
 
@@ -64,7 +64,7 @@ export function isStorageFull(e: unknown): boolean {
     || /QuotaExceeded/i.test(String(x?.message ?? ''));
 }
 
-/** The first failure of a full device is often just "connection is closing" — ask the browser. */
+/** The first failure of a full device is often just "connection is closing", ask the browser. */
 export async function deviceStorageFull(): Promise<boolean> {
   try {
     const est = await navigator.storage?.estimate?.();
@@ -162,7 +162,7 @@ export interface PutOptions {
   /** Carry the original creation time across a rename. */
   createdAt?: string;
   /** The caller stopped waiting for this write (timeout) and has moved on. If
-   *  the write then loses a race (409) it must give up — retrying would put
+   *  the write then loses a race (409) it must give up, retrying would put
    *  this older text on top of whatever was saved since. */
   abandoned?: () => boolean;
 }
@@ -187,7 +187,7 @@ async function parkDoc(doc: NoteDoc, kind: 'conflict' | 'trashed', extra: Partia
 export async function putNote(id: string, content: string, opts: PutOptions = {}): Promise<string> {
   const now = new Date().toISOString();
   for (let attempt = 0; attempt < PUT_MAX_RETRY; attempt++) {
-    // Read RAW (not via getNote) so legacy deleted: true docs are still seen — we
+    // Read RAW (not via getNote) so legacy deleted: true docs are still seen, we
     // must attach the correct _rev to overwrite them.
     let existing: NoteDoc | null = null;
     try {
@@ -252,13 +252,13 @@ export async function restoreNote(id: string): Promise<void> {
 }
 
 // Remove EVERY leaf revision, not just the winner. A doc can carry losing
-// branches (a sync conflict not yet resolved — e.g. the other device edited the
+// branches (a sync conflict not yet resolved, e.g. the other device edited the
 // note this one trashed). Removing only the winner promotes a loser: "Delete
 // forever" brought the note back, on every device.
 //
 // The winner goes first, at the exact revision that was read: if the note has
 // moved since (restored, edited), that removal is refused (409) and NOTHING is
-// touched — the losing branches of a note that is live again are someone's
+// touched, the losing branches of a note that is live again are someone's
 // unresolved edits, not trash.
 type Leaves = NoteDoc & { _rev: string; _conflicts?: string[] };
 async function removeLeavesOf(doc: Leaves): Promise<void> {
@@ -279,9 +279,9 @@ export async function purgeNote(id: string): Promise<void> {
 }
 
 // The trash panel works from a list that can be seconds old. Another tab or
-// device may have restored (or already purged) the note since — "Delete forever"
+// device may have restored (or already purged) the note since, "Delete forever"
 // on that stale row used to wipe a LIVE note, irreversibly, on every device.
-// These read the note at the moment of the click and act only on real trash —
+// These read the note at the moment of the click and act only on real trash,
 // in ONE read: the write is pinned to the revision whose `trashed` flag was
 // checked, so a restore landing in between makes it fail instead of slipping through.
 export type TrashAction = 'done' | 'not-trashed' | 'gone';
@@ -300,7 +300,7 @@ async function onTrashed(id: string, act: (doc: Leaves) => Promise<void>): Promi
       await act(doc);
       return 'done';
     } catch (e: any) {
-      // moved under us — look again (it may be live now, or gone)
+      // moved under us, look again (it may be live now, or gone)
       if (e?.status === 409 && attempt < 3) continue;
       throw e;
     }
@@ -426,10 +426,10 @@ export async function listConflicts(): Promise<NoteDoc[]> {
  * step must give the same result everywhere, or the copies themselves conflict
  * and breed copies of copies (one conflict used to become dozens):
  *  • the copy is written once, with fields taken only from the losing revision
- *    — same id, same body → same first revision on every device;
+ *   , same id, same body → same first revision on every device;
  *  • a copy that already exists is left alone;
  *  • a losing revision that says nothing new (same text as the winner) is just
- *    dropped — this is also what ends a conflict between two copies.
+ *    dropped, this is also what ends a conflict between two copies.
  */
 export async function resolveConflict(id: string): Promise<string[]> {
   const winning = await getDB().get(id, { conflicts: true } as any) as NoteDoc & { _conflicts?: string[] };
@@ -486,7 +486,7 @@ export async function atomicRename(oldPath: string, newPath: string): Promise<vo
   await putNote(newPath, source.content, { createdAt: source.createdAt });
 
   // Phase 2: remove the old id. A rename is not a delete, so it must not leave a 30-day trash
-  // entry behind — the content lives on under the new name. The PouchDB tombstone replicates
+  // entry behind, the content lives on under the new name. The PouchDB tombstone replicates
   // like any deletion; if a sync peer edited the old id meanwhile, its live revision wins and
   // the note simply reappears there. On failure, roll back by purging the new copy.
   try {

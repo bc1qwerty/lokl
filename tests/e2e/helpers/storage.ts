@@ -45,7 +45,7 @@ export async function resetStorage(page: Page): Promise<void> {
         }
       }
     } catch {
-      // OPFS unavailable — ignore
+      // OPFS unavailable, ignore
     }
 
     localStorage.clear();

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <!-- Source for og-image.png — render: rsvg-convert -w 1200 -h 630 og-image.svg -o og-image.png -->
+  <!-- Source for og-image.png, render: rsvg-convert -w 1200 -h 630 og-image.svg -o og-image.png -->
   <rect width="1200" height="630" fill="#0d1117"/>
   <!-- subtle top accent line -->
   <rect x="0" y="0" width="1200" height="6" fill="#f7931a"/>

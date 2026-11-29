@@ -12,16 +12,16 @@ export const saveStatus = signal<SaveStatus>('clean');
 
 export const AUTOSAVE_DELAY_MS = 1000;
 /** Longest unsaved stretch while the user keeps typing. The debounce alone never fired during
- *  steady typing — a minute of text was one crash away from gone. */
+ *  steady typing, a minute of text was one crash away from gone. */
 export const AUTOSAVE_MAX_WAIT_MS = 5000;
-/** After a failed save, try again on our own — the user may not type again. */
+/** After a failed save, try again on our own, the user may not type again. */
 export const SAVE_RETRY_MS = 5000;
 const SAVE_TIMEOUT_MS = 20_000;
 let saveTimeout = SAVE_TIMEOUT_MS;
 
 // Plain variables on purpose. These were signals read and written inside the
 // autosave effect, which made the effect re-trigger itself every frame and
-// re-arm the timer forever — the debounced save never fired.
+// re-arm the timer forever, the debounced save never fired.
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
 let statusTimer: ReturnType<typeof setTimeout> | null = null;
 let retryTimer: ReturnType<typeof setTimeout> | null = null;
@@ -33,7 +33,7 @@ let maxWait = AUTOSAVE_MAX_WAIT_MS;
 // When the text that is waiting to be saved first became dirty.
 let dirtySince: number | null = null;
 let persistAsked = false;
-// _rev of the note as the editor loaded (or last saved) it — see PutOptions.baseRev.
+// _rev of the note as the editor loaded (or last saved) it, see PutOptions.baseRev.
 let openRev: { path: string; rev: string | undefined } | null = null;
 // Saves run one at a time. Two overlapping saves of the same note both carry the
 // same baseRev; the second then sees "the stored rev moved" and parks the
@@ -121,8 +121,8 @@ export function applyChange(doc: NoteDoc & { _deleted?: boolean }): 'adopted' | 
 async function doSave(path: string, content: string): Promise<boolean> {
   saveStatus.value = 'saving';
   try {
-    // Saves run one after another (chain). A write that never settles — a
-    // storage handle gone silent — would otherwise block every later save and
+    // Saves run one after another (chain). A write that never settles, a
+    // storage handle gone silent, would otherwise block every later save and
     // every note switch without a word.
     let timer: ReturnType<typeof setTimeout> | undefined;
     let gaveUp = false;
@@ -167,7 +167,7 @@ async function doSave(path: string, content: string): Promise<boolean> {
     return true;
   } catch (e: any) {
     console.error('Save failed:', e);
-    // One toast per failure streak — the retry below would otherwise repeat it. The reason is said
+    // One toast per failure streak, the retry below would otherwise repeat it. The reason is said
     // once more if it only shows later: when another write (a sync pull, an import) hit the full disk
     // first, this save fails with "connection is closing" and the quota error comes on a retry.
     const first = failStreak++ === 0;
@@ -178,7 +178,7 @@ async function doSave(path: string, content: string): Promise<boolean> {
     } else if (first) {
       toast.error(tf(t.value.msg.saveFailed, { error: e?.message ?? t.value.msg.unknownError }));
     }
-    // A dead connection never recovers on its own — every retry would fail the
+    // A dead connection never recovers on its own, every retry would fail the
     // same way until a reload. Open a new one; the retry below uses it.
     if (isConnectionLost(e)) {
       try { reopenDB(); } catch (re) { console.error('Reopening storage failed:', re); }
@@ -214,7 +214,7 @@ function scheduleRetry(path: string): void {
   }, delay);
 }
 
-/** Save `content` to `path`. Both are passed in — never read from the store at
+/** Save `content` to `path`. Both are passed in, never read from the store at
  *  write time, because by then the editor may be showing a different note. */
 export function saveNote(path: string, content: string): Promise<boolean> {
   const run = chain.then(() => doSave(path, content));

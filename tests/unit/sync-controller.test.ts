@@ -29,7 +29,7 @@ afterEach(async () => {
   dispose?.();
   dispose = null;
   stopSync();
-  // PouchDB sync 취소는 비동기로 이벤트를 몇 번 더 뱉는다 — 리모트 팩토리와
+  // PouchDB sync 취소는 비동기로 이벤트를 몇 번 더 뱉는다. 리모트 팩토리와
   // fetch 스텁을 걷기 전에 배출을 기다려야 다음 테스트로 unhandled 가 새지 않는다.
   await tick();
   __setRemoteFactory(null);
@@ -102,7 +102,7 @@ describe('sync-controller', () => {
     __setRecheckBase(null);
   });
 
-  it('401 은 «모름» 이 아니다 — 끈다', async () => {
+  it('401 은 «모름» 이 아니다. 끈다', async () => {
     mockSubscription(true);
     dispose = initSyncController();
     authState.value = { status: 'authenticated', pubkey: 'ab'.repeat(33) };
@@ -147,7 +147,7 @@ describe('sync-controller', () => {
     dispose = null;
     expect(isSyncing()).toBe(false);
   });
-  // 로컬 DB 는 계정과 무관하게 하나다 — 다른 계정으로 켜지면 두 계정의 노트가 섞여 올라간다.
+  // 로컬 DB 는 계정과 무관하게 하나다. 다른 계정으로 켜지면 두 계정의 노트가 섞여 올라간다.
   it('다른 계정으로 로그인하면 묻고, 거절하면 켜지 않는다(다시 묻지도 않는다)', async () => {
     mockSubscription(true);
     const ask = vi.fn(() => false);

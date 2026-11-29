@@ -23,7 +23,7 @@ export function WelcomeScreen({ onLoadComplete }: Props) {
     });
     const summary = describeImport(report);
     if (report.imported + report.unchanged + report.conflicts.length === 0) {
-      // Nothing came in — stay here instead of opening an empty vault as if it worked.
+      // Nothing came in, stay here instead of opening an empty vault as if it worked.
       toast.error(report.skipped.length ? summary : m.noMarkdown);
       progress.value = '';
       return;

@@ -75,7 +75,7 @@ export function SubscriptionPanel() {
               pollTimer.value = null;
               invoice.value = null;
               checking.value = false;
-              // 결제 확정은 auth 상태 변화가 아니라서 컨트롤러가 못 본다 — fetchSubscription 이 재평가를 부른다.
+              // 결제 확정은 auth 상태 변화가 아니라서 컨트롤러가 못 본다. fetchSubscription 이 재평가를 부른다.
               await fetchSubscription();
             }
           }

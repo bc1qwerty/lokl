@@ -125,8 +125,8 @@ test('export backup, clear vault, import backup → all notes restored', async (
 //
 // exportJSON() includes trashed docs (allDocs() without filtering).
 // importJSON() now uses getDB().put(payloadDoc) directly (replacing the
-// earlier putNote-only path) so every NoteDoc field — including
-// `trashed`, `trashedAt`, `tags`, `links`, `title` — survives the
+// earlier putNote-only path) so every NoteDoc field, including
+// `trashed`, `trashedAt`, `tags`, `links`, `title`, survives the
 // round-trip. After import the live note is back in the main list and
 // the trashed note is back in the Trash panel.
 
@@ -145,7 +145,7 @@ test('export → import round-trips trashed flag (note returns to Trash)', async
   await deleteViaSidebar(page, trashedName);
   await expect(page.locator('.tree-item-name', { hasText: trashedName })).not.toBeVisible({ timeout: 5_000 });
 
-  // Export JSON — exportJSON() uses allDocs() so it includes trashed docs
+  // Export JSON, exportJSON() uses allDocs() so it includes trashed docs
   await openSettings(page);
   const tmpPath = await exportJsonBackup(page);
 
@@ -213,7 +213,7 @@ test('import malformed backup → user-facing error, vault unchanged', async ({ 
   await expect(errorToast).toBeVisible({ timeout: 8_000 });
   await expect(errorToast).toContainText(/Import failed/i);
 
-  // Close settings; sentinel note must still be present — vault is unchanged
+  // Close settings; sentinel note must still be present, vault is unchanged
   await page.keyboard.press('Escape');
   await expect(page.locator('.tree-item-name', { hasText: sentinelName })).toBeVisible({ timeout: 5_000 });
 

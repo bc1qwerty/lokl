@@ -37,7 +37,7 @@ export function SettingsPanel() {
   // A failed export (the zip chunk not arriving, storage refusing to read) used to end without a word.
   async function exportAs(kind: 'json' | 'zip') {
     try {
-      // Land what is still in the editor first — the last second of typing was missing from backups.
+      // Land what is still in the editor first, the last second of typing was missing from backups.
       await settleOpenNote();
       const blob = kind === 'json' ? await exportJSON() : await exportZIP();
       download(blob, `lokl-backup-${new Date().toISOString().slice(0, 10)}.${kind}`);
@@ -218,7 +218,7 @@ export function SettingsPanel() {
               if (!confirm(str.data.emptyTrashConfirm.replace('{n}', String(trashed.length)))) return;
               let purged = 0, failed = 0;
               for (const n of trashed) {
-                // The list was read before the confirm dialog — a note restored since then is live and must stay.
+                // The list was read before the confirm dialog, a note restored since then is live and must stay.
                 try { if ((await purgeTrashed(n._id)) === 'done') purged++; } catch (err) {
                   console.warn(`purgeTrashed failed for ${n._id}:`, err);
                   failed++;

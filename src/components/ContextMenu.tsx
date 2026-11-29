@@ -50,7 +50,7 @@ function Menu({ menu, onRename, onDelete, onDuplicate, onCopyPath, onNewFileHere
     const opener = document.activeElement as HTMLElement | null;
     el.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
     return () => {
-      // back to the row the menu was opened from — unless the action moved the focus on purpose (a dialog)
+      // back to the row the menu was opened from, unless the action moved the focus on purpose (a dialog)
       const now = document.activeElement;
       if (opener?.isConnected && (!now || now === document.body || el.contains(now))) opener.focus();
     };

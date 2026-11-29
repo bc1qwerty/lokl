@@ -25,7 +25,7 @@ export async function resolveAllConflicts(): Promise<void> {
       const conflicts = await listConflicts();
       for (const c of conflicts) {
         // One note failing must not abandon the rest (and the pending re-run with them).
-        // 404/409 = another device or tab settled the same branch first — look again.
+        // 404/409 = another device or tab settled the same branch first, look again.
         try {
           await resolveConflict(c._id);
         } catch (e: any) {
@@ -34,7 +34,7 @@ export async function resolveAllConflicts(): Promise<void> {
         }
       }
     } while (conflictResolverPending);
-    // What could not be settled stays in the database as a hidden losing revision — nothing in the
+    // What could not be settled stays in the database as a hidden losing revision, nothing in the
     // tree or the conflict panel shows it. Say so once; the next sync change or app start retries.
     if (gaveUp) {
       const left = await listConflicts().catch(() => []);
@@ -54,7 +54,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'https://api.txid.uk';
 
 // Pull stays live. Push is ours: PouchDB's live push sends every local save on its own
 // (8 proxy requests per autosave once the echo comes back), and its retry backoff is reset by
-// every 'active' — a write the server keeps refusing (quota, oversized batch) was re-uploaded
+// every 'active', a write the server keeps refusing (quota, oversized batch) was re-uploaded
 // every second, forever.
 const PUSH_BATCH = 100;
 const BACKOFF_MAX_MS = 5 * 60_000;
@@ -70,7 +70,7 @@ export function __setSyncTiming(t: Partial<typeof timing> | null): void {
 
 // A connection that stops answering (captive portal, dead NAT entry, a proxy that went away) left
 // the push at "Syncing…" and the pull at "Synced" for as long as the OS kept the socket open.
-// Every request gets a deadline: to the first byte, and between chunks after that — a slow link
+// Every request gets a deadline: to the first byte, and between chunks after that, a slow link
 // that keeps delivering is never cut. The long poll is asked to answer within LONGPOLL_MS (no
 // heartbeat: a deadline must not depend on single bytes passing a compressing proxy).
 const LONGPOLL_MS = 25_000;
@@ -78,14 +78,14 @@ const LONGPOLL_MS = 25_000;
 // retried as it was (that re-sent megabytes every few minutes and never finished): the push sends
 // smaller batches, and when a single note still does not fit, the guess itself is halved (uploadScale).
 // cutAfter: a body upload the network cut only says "too big for this link" if it had been going a
-// while — offline, a request fails at once, and shrinking the batch then would only slow the catch-up.
+// while, offline, a request fails at once, and shrinking the batch then would only slow the catch-up.
 const NET = { first: 60_000, idle: 60_000, slack: 30_000, uploadBytesPerSec: 10_000, cutAfter: 10_000 };
 const net = { ...NET, longpoll: LONGPOLL_MS };
 const UPLOAD_SCALE_MAX = 64;
 // However slow the guess gets, a request that has not been answered after this long is dead.
 const UPLOAD_MAX_MS = 60 * 60_000;
 let uploadScale = 1;
-// Set when the deadline of a request that carried a body ran out — the push reads it to tell
+// Set when the deadline of a request that carried a body ran out, the push reads it to tell
 // "too slow for this much" from every other failure (the error PouchDB hands back does not say).
 let uploadTimedOut = false;
 // Set when a request that carried a body was cut by the network (not by a deadline). One cut is an
@@ -185,7 +185,7 @@ interface Session {
   skipLoaded: boolean;
   // A big note being sent on its own, to learn whether it or the batch was over the limit.
   probe: { id: string; rev: string } | null;
-  // Big notes that went through on their own — not probed again until edited.
+  // Big notes that went through on their own, not probed again until edited.
   fits: Set<string>;
   force: boolean;
   // Sending smaller batches after a timed-out or cut upload: work in progress, not a failure.
@@ -239,7 +239,7 @@ type SyncError = { status?: number; code?: string } | null | undefined;
 /** What a replication error means for the user. */
 export function describeSyncError(err: unknown): string {
   const e = err as SyncError;
-  // Deleting a note only moves it to the trash — the server still holds the whole text.
+  // Deleting a note only moves it to the trash, the server still holds the whole text.
   const m = t.value.msg;
   if (e?.status === 413 && e.code === 'STORAGE_LIMIT') return m.syncStorageFull;
   if (e?.status === 413) return m.noteTooLarge;
@@ -249,13 +249,13 @@ export function describeSyncError(err: unknown): string {
   return m.syncFailedRetry;
 }
 
-// A network failure or 5xx must not read as synced — that would stamp lastSynced while nothing
+// A network failure or 5xx must not read as synced, that would stamp lastSynced while nothing
 // is reaching the server.
 export function onPaused(err?: unknown): void {
   if (err || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
     const msg = describeSyncError(err);
     // The status dot is easy to miss; a full sync quota means edits stop leaving this device,
-    // so say it once — not once per retry (the state passes through 'syncing' in between).
+    // so say it once, not once per retry (the state passes through 'syncing' in between).
     const e = err as SyncError;
     if (e?.status === 413 && e.code === 'STORAGE_LIMIT' && !quotaWarned) { quotaWarned = true; toast.error(msg); }
     updateSyncState('error', msg);
@@ -337,7 +337,7 @@ async function runPush(s: Session): Promise<void> {
     } else {
       // The catch-up at start usually sends nothing; pacing from it would hold the first edit back
       // for a whole interval. Every later round paces, sent or not (a second tab's rounds are
-      // mostly empty — the first tab got there first — and must not run on the short debounce).
+      // mostly empty, the first tab got there first, and must not run on the short debounce).
       if (!catchUp || (res?.docs_written ?? 0) > 0) s.lastPushEnd = Date.now();
       if (s.pending.size > 0) schedulePush(s, Math.max(timing.debounce, s.lastPushEnd + timing.interval - Date.now()));
     }
@@ -354,7 +354,7 @@ async function runPush(s: Session): Promise<void> {
     let next: { id: string; rev: string } | null = null;
     if (timedOut && (s.batchSize > 1 || uploadScale < UPLOAD_SCALE_MAX)) {
       // The upload did not fit its deadline: a slow uplink, or a dead one. Sending the same batch
-      // again would time out again — send less (batches that get through move the checkpoint) and
+      // again would time out again, send less (batches that get through move the checkpoint) and
       // allow it longer. The state says "retrying" meanwhile; a dead connection ends up on the
       // ordinary backoff below.
       // Both at once: how many notes the batch really held is not known here (a single big note
@@ -411,7 +411,7 @@ async function largestUntried(s: Session): Promise<{ id: string; rev: string } |
       const size = new TextEncoder().encode(content).length;
       if (size > (worst?.size ?? 0)) worst = { id: r.id, rev: r.value.rev, size };
     }
-    // No note that big: the cause is something else — shrink the batch or keep the ordinary error.
+    // No note that big: the cause is something else, shrink the batch or keep the ordinary error.
     if (s.cancelled || !worst || worst.size < timing.skipBytes) return null;
     return { id: worst.id, rev: worst.rev };
   } catch { return null; }
@@ -491,7 +491,7 @@ export function startSync(): void {
       if (err) noteFailure(s, err);
       recompute(s);
       // retry:true covers what PouchDB considers transient. Anything else ends the pull for good,
-      // and nothing else would start it again — the state said "error" until a reload.
+      // and nothing else would start it again, the state said "error" until a reload.
       setTimeout(() => { if (s === session) startSync(); }, backoff(pullRestarts++));
     });
 
@@ -515,7 +515,7 @@ export function startSync(): void {
   // Catch up on whatever was written while sync was off.
   schedulePush(s, 0);
   // Conflicts left by an earlier session (tab closed right after a pull, the retry cap) were only
-  // looked at again on the next sync change — which may never come.
+  // looked at again on the next sync change, which may never come.
   resolveAllConflicts().catch(err => console.error('Conflict resolve failed:', err));
 }
 
@@ -536,7 +536,7 @@ export function isSyncing(): boolean {
   return session !== null;
 }
 
-/** Retry now instead of waiting out a backoff — after the user freed sync space. */
+/** Retry now instead of waiting out a backoff, after the user freed sync space. */
 export function wakeSync(): void {
   if (session && (session.pushErr || session.pullErr)) startSync();
 }

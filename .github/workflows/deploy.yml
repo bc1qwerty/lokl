@@ -11,7 +11,7 @@ on:
 #   보장되지 않는다.
 # ⚠`cancel-in-progress` 는 **false** 다. true 로 두면 돌던 배포·릴리스 업로드를
 #   중간에 죽여 부분 산출물을 남길 수 있다. false 로도 «나중 푸시가 나중에 끝남»은
-#   보장된다 — 대기열에는 최신 1건만 남는다.
+#   보장된다. 대기열에는 최신 1건만 남는다.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
@@ -34,7 +34,7 @@ jobs:
       # ⚠ 2026-09-16 신설. 이 워크플로는 태그(v*)와 수동 dispatch 로만 도는데,
       #   **태그는 CI 를 통과한 적 없는 커밋을 가리킬 수 있다.** ci.yml 이 테스트 15개를
       #   돌지만 그건 main·feature push 와 PR 에서만이고, 배포 경로에는 게이트가
-      #   `npm run build`(tsc --noEmit + vite build) 하나뿐이었다 — 타입은 보지만
+      #   `npm run build`(tsc --noEmit + vite build) 하나뿐이었다. 타입은 보지만
       #   동작은 안 본다. 라이브 사이트로 나가는 길에는 ci 와 같은 게이트를 둔다.
       #   ⚠순서는 ci.yml 과 맞춘다(build → test). 타입 오류가 더 빨리 드러난다.
       - run: npm run test
@@ -46,16 +46,16 @@ jobs:
           echo "$SSH_KEY" > ~/.ssh/key && chmod 600 ~/.ssh/key
           # ⚠ 2026-09-16: 예전에는 여기서 `ssh-keyscan` 으로 **매 실행 호스트 키를 새로
           #   받아** known_hosts 에 넣었다. 그러면 뒤의 StrictHostKeyChecking=yes 가
-          #   무의미해진다 — 네트워크가 내주는 키를 그냥 믿는 것(매번 TOFU)이라,
+          #   무의미해진다. 네트워크가 내주는 키를 그냥 믿는 것(매번 TOFU)이라,
           #   러너와 VPS 사이에 끼어든 상대가 배포 SSH 세션을 통째로 가로챌 수 있다.
           #   이 리포의 배포 키는 VPS 에 쓰기 권한이 있다.
           # ⚠ 호스트 키는 **비밀이 아니다**(누구나 ssh-keyscan 으로 받는다). 그래서
-          #   시크릿이 아니라 여기 박는다 — 리뷰에서 눈으로 검증할 수 있는 편이 낫다.
-          # ⚠ 지문 SHA256:5Zil4B0YrKEUeZ/lutm46GlZUZG+j8NlJYNBLlh/Cm4 — 2026-09-16 에
+          #   시크릿이 아니라 여기 박는다. 리뷰에서 눈으로 검증할 수 있는 편이 낫다.
+          # ⚠ 지문 SHA256:5Zil4B0YrKEUeZ/lutm46GlZUZG+j8NlJYNBLlh/Cm4, 2026-09-16 에
           #   세 경로로 대조했다: 서버의 /etc/ssh/ssh_host_ed25519_key.pub, 네트워크
           #   keyscan, 그리고 오래 쓰던 로컬 known_hosts. 셋이 일치한다.
           # ⚠ VPS 를 재구축하면 이 줄을 **반드시 갱신**해야 한다. 안 하면 배포가
-          #   "REMOTE HOST IDENTIFICATION HAS CHANGED" 로 멈춘다 — 그게 맞는 동작이다.
+          #   "REMOTE HOST IDENTIFICATION HAS CHANGED" 로 멈춘다. 그게 맞는 동작이다.
           #   갱신값: ssh vps 'cut -d" " -f1,2 /etc/ssh/ssh_host_ed25519_key.pub'
           cat > ~/.ssh/known_hosts <<'KNOWN_HOSTS'
           158.180.91.252 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMaQu1wUyIrn2QN5pEgySAHsoF6ofdNoEJb/oA+/0K3o
@@ -76,7 +76,7 @@ jobs:
 
       # ⚠ GitHub Pages 미러(bc1qwerty.github.io/lokl)는 2026-09-05 은퇴했다.
       # 그 origin 은 api.txid.uk CORS 허용 목록 밖이라 라이트닝 로그인·동기화
-      # (auth/me·challenge 등)가 전부 CORS 로 차단됐다 — 사용자가 미러 URL 로
+      # (auth/me·challenge 등)가 전부 CORS 로 차단됐다. 사용자가 미러 URL 로
       # 접속해 "Failed to fetch" 를 겪었다. 정본은 lokl.txid.uk 하나이고,
       # gh-pages 브랜치에는 lokl.txid.uk 로 보내는 리다이렉트 스텁만 배포한다
       # (해시 경로 보존). 앱을 다시 gh-pages 에 올리려면 그 전에 api CORS 에

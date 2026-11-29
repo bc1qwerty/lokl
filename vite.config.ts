@@ -6,7 +6,7 @@ import { resolve } from 'path';
 // Published to lokl.txid.uk, served from the domain root. The gh-pages mirror
 // was retired 2026-09-05 (deploy.yml now pushes only a redirect stub) because
 // that origin is outside api.txid.uk's CORS allowlist. VITE_BASE stays only in
-// case a subpath deployment is ever revived — which would need the api CORS
+// case a subpath deployment is ever revived, which would need the api CORS
 // change first (see CLAUDE.md).
 const base = process.env.VITE_BASE || '/';
 
@@ -15,12 +15,12 @@ export default defineConfig({
   plugins: [
     preact(),
     VitePWA({
-      // 'prompt' so main.tsx's onNeedRefresh confirm actually runs — autoUpdate
+      // 'prompt' so main.tsx's onNeedRefresh confirm actually runs, autoUpdate
       // reloaded unconditionally on SW activation, discarding unsaved edits.
       registerType: 'prompt',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Lokl — Local Knowledge Base',
+        name: 'Lokl, Local Knowledge Base',
         short_name: 'Lokl',
         description: 'Browser-based, offline-first personal knowledge base. Your files stay on your device unless you turn on sync.',
         theme_color: '#0d1117',
@@ -37,10 +37,10 @@ export default defineConfig({
       workbox: {
         // Take over the page that installed it: without this the first visit ran unserved, and
         // going offline before a lazy chunk (the editor) was fetched failed. Updates still wait
-        // for the prompt — there is no skipWaiting.
+        // for the prompt, there is no skipWaiting.
         clientsClaim: true,
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        // og-image.png is for social crawlers only — keep it out of the SW precache
+        // og-image.png is for social crawlers only, keep it out of the SW precache
         globIgnores: ['og-image.png'],
       },
     }),
@@ -52,7 +52,7 @@ export default defineConfig({
     include: ['pouchdb-browser'],
   },
   build: {
-    // 가장 큰 묶음은 codemirror(≈515kB) — 편집기를 열 때만 받는 지연 묶음이고 편집기에 통째로 필요하다(아래 manualChunks).
+    // 가장 큰 묶음은 codemirror(≈515kB), 편집기를 열 때만 받는 지연 묶음이고 편집기에 통째로 필요하다(아래 manualChunks).
     // 더 쪼개도 요청만 는다. 그보다 큰 묶음이 새로 생기면 여전히 경고가 뜨게 한도는 그 바로 위로.
     chunkSizeWarningLimit: 600,
     target: 'es2022',
@@ -67,7 +67,7 @@ export default defineConfig({
         // 묶음에 들어가, 메인이 그 묶음(→ codemirror)을 정적으로 끌어와 편집기를 지연 로딩해도 첫 화면이
         // CodeMirror ~500KB 를 modulepreload 했다(2026-11-12).
         manualChunks(id) {
-          // preload 헬퍼는 메인·편집기·언어 묶음이 함께 쓴다 — 따로 두지 않으면 codemirror-langs 에 들어간다.
+          // preload 헬퍼는 메인·편집기·언어 묶음이 함께 쓴다. 따로 두지 않으면 codemirror-langs 에 들어간다.
           if (id.includes('vite/preload-helper')) return 'preload-helper';
           if (!id.includes('/node_modules/')) return undefined;
           if (id.includes('/@codemirror/language-data/')) return 'codemirror-langs';

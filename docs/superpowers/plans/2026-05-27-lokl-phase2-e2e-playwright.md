@@ -1,4 +1,4 @@
-# lokl Phase 2 — Playwright E2E Test Infrastructure Implementation Plan
+# lokl Phase 2: Playwright E2E Test Infrastructure Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -19,24 +19,24 @@
 | `package.json` | Modify | add `@playwright/test` devDep + `test:e2e` / `test:e2e:install` scripts |
 | `vitest.config.ts` | Modify | tighten `include` to `tests/unit/**/*.test.ts` |
 | `playwright.config.ts` | Create | preview-server webServer + chromium project + baseURL |
-| `tests/e2e/helpers/storage.ts` | Create | `resetStorage(page)` — IndexedDB/OPFS/localStorage/SW/cookies |
-| `tests/e2e/notes-crud.spec.ts` | Create | 3 tests — CRUD + concurrent conflict + rapid-fire |
-| `tests/e2e/trash-restore.spec.ts` | Create | 3 tests — soft delete + restore + permanent delete |
-| `tests/e2e/backup.spec.ts` | Create | 3 tests — JSON round-trip + trash preservation + malformed import error |
+| `tests/e2e/helpers/storage.ts` | Create | `resetStorage(page)`: IndexedDB/OPFS/localStorage/SW/cookies |
+| `tests/e2e/notes-crud.spec.ts` | Create | 3 tests, CRUD + concurrent conflict + rapid-fire |
+| `tests/e2e/trash-restore.spec.ts` | Create | 3 tests, soft delete + restore + permanent delete |
+| `tests/e2e/backup.spec.ts` | Create | 3 tests, JSON round-trip + trash preservation + malformed import error |
 | `.gitignore` | Modify | append `playwright-report/` and `test-results/` |
 
 ---
 
 ## Conventions
 
-- **Branch:** `feature/phase2-e2e-playwright` (already created in prior brainstorming step — verify in Task 0).
+- **Branch:** `feature/phase2-e2e-playwright` (already created in prior brainstorming step, verify in Task 0).
 - **Commits:** Conventional Commits (`chore(phase2):`, `test(phase2):`). One task = one commit.
 - **TDD posture:** Tests-first per spec. Each spec file has 3 tests; write all 3, run, observe pass/fail, then iterate.
-- **Selectors:** Prefer `getByRole(...)` with accessible name. Fall back to `getByText(...)` for content matches. Only add `data-testid` to production code if no role/text path exists — and if you reach for that, surface it as a `DONE_WITH_CONCERNS` so the controller can decide whether the production touch is justified for this cycle.
+- **Selectors:** Prefer `getByRole(...)` with accessible name. Fall back to `getByText(...)` for content matches. Only add `data-testid` to production code if no role/text path exists, and if you reach for that, surface it as a `DONE_WITH_CONCERNS` so the controller can decide whether the production touch is justified for this cycle.
 
 ---
 
-## Task 0 — Verify branch state + clean working tree
+## Task 0: Verify branch state + clean working tree
 
 - [ ] **Step 1: Verify branch**
 
@@ -63,7 +63,7 @@ Expected: file exists; top-of-log shows `41c3fda docs(phase2): spec ...` (or sim
 ```bash
 git status --short
 ```
-Expected: no output (clean tree). If any modified files, surface them — do not proceed with stale changes.
+Expected: no output (clean tree). If any modified files, surface them, do not proceed with stale changes.
 
 - [ ] **Step 4: Run existing vitest baseline**
 
@@ -74,7 +74,7 @@ Expected: green. Capture the test count (will assert unchanged after Task 2).
 
 ---
 
-## Task 1 — Install Playwright + add scripts
+## Task 1: Install Playwright + add scripts
 
 **Files:** Modify `package.json`
 
@@ -127,7 +127,7 @@ git commit -m "chore(phase2): add @playwright/test devDep + e2e scripts"
 
 ---
 
-## Task 2 — Tighten vitest include glob
+## Task 2: Tighten vitest include glob
 
 **Files:** Modify `vitest.config.ts`
 
@@ -145,7 +145,7 @@ Change to:
     include: ['tests/unit/**/*.test.ts'],
 ```
 
-- [ ] **Step 2: Re-run vitest baseline — must be unchanged**
+- [ ] **Step 2: Re-run vitest baseline, must be unchanged**
 
 ```bash
 npm test
@@ -161,7 +161,7 @@ git commit -m "chore(phase2): tighten vitest include to tests/unit/**/*.test.ts"
 
 ---
 
-## Task 3 — Create `playwright.config.ts`
+## Task 3: Create `playwright.config.ts`
 
 **Files:** Create `playwright.config.ts`
 
@@ -185,7 +185,7 @@ const PORT = 4173;
 
 export default defineConfig({
   testDir: './tests/e2e',
-  fullyParallel: false, // Storage-reset tests share OPFS root — keep serial within a worker
+  fullyParallel: false, // Storage-reset tests share OPFS root, keep serial within a worker
   workers: 1,           // OPFS root is per-origin; concurrent workers collide
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
@@ -225,12 +225,12 @@ Expected: lists 0 tests (no specs yet) without config errors. If a path or synta
 
 ```bash
 git add playwright.config.ts
-git commit -m "chore(phase2): playwright.config.ts — chromium + vite preview webServer"
+git commit -m "chore(phase2): playwright.config.ts, chromium + vite preview webServer"
 ```
 
 ---
 
-## Task 4 — Create storage-reset helper
+## Task 4: Create storage-reset helper
 
 **Files:** Create `tests/e2e/helpers/storage.ts`
 
@@ -274,7 +274,7 @@ export async function resetStorage(page: import('@playwright/test').Page): Promi
       );
     }
 
-    // OPFS — best-effort; not all contexts grant it.
+    // OPFS, best-effort; not all contexts grant it.
     try {
       if (navigator.storage?.getDirectory) {
         const root = await navigator.storage.getDirectory();
@@ -288,7 +288,7 @@ export async function resetStorage(page: import('@playwright/test').Page): Promi
         }
       }
     } catch {
-      // OPFS unavailable — ignore
+      // OPFS unavailable, ignore
     }
 
     localStorage.clear();
@@ -313,12 +313,12 @@ Expected: zero errors (the existing `tsc --noEmit` baseline must remain green). 
 
 ```bash
 git add tests/e2e/helpers/storage.ts
-git commit -m "test(phase2): resetStorage() helper — wipes 5 client-side persistence layers"
+git commit -m "test(phase2): resetStorage() helper, wipes 5 client-side persistence layers"
 ```
 
 ---
 
-## Task 5 — `notes-crud.spec.ts` (3 tests)
+## Task 5: `notes-crud.spec.ts` (3 tests)
 
 **Files:** Create `tests/e2e/notes-crud.spec.ts`
 
@@ -339,7 +339,7 @@ test.beforeEach(async ({ page }) => {
 test('create → edit → save → reload, content survives', async ({ page }) => {
   // Create a new note via the "+" / "New" button on the sidebar.
   // Adjust the locator to match the actual accessible name in lokl's
-  // sidebar — common candidates: 'New file', 'New note', '+'.
+  // sidebar, common candidates: 'New file', 'New note', '+'.
   const newBtn = page.getByRole('button', { name: /new\s*(file|note)|^\+$/i }).first();
   await newBtn.click();
 
@@ -365,7 +365,7 @@ test('create → edit → save → reload, content survives', async ({ page }) =
 
 test('edit in two contexts, second save triggers conflict UI', async ({ browser }) => {
   // Two independent BrowserContexts share the same origin's IndexedDB
-  // only if they share the same persistent profile — by default they
+  // only if they share the same persistent profile, by default they
   // don't, so simulate the conflict by writing directly into PouchDB
   // from the second context.
   const ctxA = await browser.newContext();
@@ -383,7 +383,7 @@ test('edit in two contexts, second save triggers conflict UI', async ({ browser 
   await pageA.waitForTimeout(800);
 
   // Simulate a concurrent revision by writing a new _rev into PouchDB
-  // from a fresh evaluate context — this mirrors a remote sync arriving.
+  // from a fresh evaluate context, this mirrors a remote sync arriving.
   await pageA.evaluate(async () => {
     // PouchDB is exposed on window.__lokl?.db in dev builds OR we go
     // through the public API. Use the public putNote() if exported.
@@ -400,14 +400,14 @@ test('edit in two contexts, second save triggers conflict UI', async ({ browser 
     }
   });
 
-  // Edit again in ctxA, save — should detect conflict.
+  // Edit again in ctxA, save, should detect conflict.
   await pageA.locator('.cm-content').first().click();
   await pageA.keyboard.press('End');
   await pageA.locator('.cm-content').first().type(' + my new edit');
   await pageA.waitForTimeout(1000);
 
   // ConflictPanel should surface. Its aria-label is `${t.value.conflicts.discard}: ${c._id}`
-  // per src/components/ConflictPanel.tsx — match on the conflict note id.
+  // per src/components/ConflictPanel.tsx, match on the conflict note id.
   const conflictPanel = pageA.getByRole('button', { name: /conflict-test\.md/i }).first();
   await expect(conflictPanel).toBeVisible({ timeout: 5000 });
 
@@ -423,7 +423,7 @@ test('rapid-fire 10 edits, all persist without lock errors', async ({ page }) =>
   const editor = page.locator('.cm-content').first();
   await editor.click();
 
-  // Type 10 distinct lines with no debounce gap — exercises putNote serialization.
+  // Type 10 distinct lines with no debounce gap, exercises putNote serialization.
   for (let i = 0; i < 10; i++) {
     await editor.type(`line-${i}\n`);
   }
@@ -445,7 +445,7 @@ test('rapid-fire 10 edits, all persist without lock errors', async ({ page }) =>
 ```bash
 npm run test:e2e -- tests/e2e/notes-crud.spec.ts
 ```
-Expected: 3 tests run. They MAY fail on first run due to selector mismatch — lokl button accessible names may differ from the regex patterns guessed in the spec. If failures are purely selector-related, update the regex to match actual button text/role and re-run. If failures reveal real bugs in the safety-net logic, capture as DONE_WITH_CONCERNS and surface to the controller.
+Expected: 3 tests run. They MAY fail on first run due to selector mismatch, lokl button accessible names may differ from the regex patterns guessed in the spec. If failures are purely selector-related, update the regex to match actual button text/role and re-run. If failures reveal real bugs in the safety-net logic, capture as DONE_WITH_CONCERNS and surface to the controller.
 
 - [ ] **Step 3: Iterate selectors until all 3 pass**
 
@@ -456,19 +456,19 @@ For each failing test:
 4. Re-run.
 
 The "concurrent conflict" test specifically depends on whether lokl exposes a hook on `window` for tests. If it doesn't:
-- Option A: skip the eval-based remote-rev injection and use a real second context with a shared persistent profile (`browser.newContext({ storageState: 'auth.json' })` won't share IndexedDB — needs a persistent context). Use `chromium.launchPersistentContext(dir)`.
+- Option A: skip the eval-based remote-rev injection and use a real second context with a shared persistent profile (`browser.newContext({ storageState: 'auth.json' })` won't share IndexedDB, needs a persistent context). Use `chromium.launchPersistentContext(dir)`.
 - Option B: mark the test `.skip()` with a TODO comment pointing to this plan; surface as DONE_WITH_CONCERNS.
 
 - [ ] **Step 4: Commit**
 
 ```bash
 git add tests/e2e/notes-crud.spec.ts
-git commit -m "test(phase2): notes-crud.spec.ts — 3 tests (CRUD + concurrent conflict + rapid-fire)"
+git commit -m "test(phase2): notes-crud.spec.ts, 3 tests (CRUD + concurrent conflict + rapid-fire)"
 ```
 
 ---
 
-## Task 6 — `trash-restore.spec.ts` (3 tests)
+## Task 6: `trash-restore.spec.ts` (3 tests)
 
 **Files:** Create `tests/e2e/trash-restore.spec.ts`
 
@@ -500,7 +500,7 @@ test('delete note → disappears from main list, appears in Trash', async ({ pag
   await createNote(page, 'trash-me.md', 'doomed content');
 
   // Open the sidebar context menu on the note. lokl uses ContextMenu.tsx
-  // — right-click on the file row should open it.
+  //, right-click on the file row should open it.
   const row = page.getByText('trash-me.md').first();
   await row.click({ button: 'right' });
 
@@ -511,7 +511,7 @@ test('delete note → disappears from main list, appears in Trash', async ({ pag
   await expect(page.getByText('trash-me.md')).toHaveCount(0);
 
   // Trash view: find the Trash navigation button or section.
-  // lokl exposes Trash via Sidebar — adjust the selector after first run.
+  // lokl exposes Trash via Sidebar, adjust the selector after first run.
   await page.getByRole('button', { name: /trash|휴지통/i }).first().click();
   await expect(page.getByText('trash-me.md').first()).toBeVisible();
 });
@@ -525,7 +525,7 @@ test('restore from Trash → reappears in main list with original content', asyn
   await page.getByText('restore-me.md').first().click({ button: 'right' });
   await page.getByRole('button', { name: /restore|복원/i }).click();
 
-  // Back to main view — file should reappear with content intact.
+  // Back to main view, file should reappear with content intact.
   await page.getByRole('button', { name: /notes|files|메모|파일/i }).first().click();
   await page.getByText('restore-me.md').first().click();
   await expect(page.locator('.cm-content')).toContainText('survive the trash');
@@ -576,12 +576,12 @@ Same iteration pattern as Task 5: update locators to match real lokl UI labels. 
 
 ```bash
 git add tests/e2e/trash-restore.spec.ts
-git commit -m "test(phase2): trash-restore.spec.ts — 3 tests (delete → trash → restore / permanent)"
+git commit -m "test(phase2): trash-restore.spec.ts, 3 tests (delete → trash → restore / permanent)"
 ```
 
 ---
 
-## Task 7 — `backup.spec.ts` (3 tests)
+## Task 7: `backup.spec.ts` (3 tests)
 
 **Files:** Create `tests/e2e/backup.spec.ts`
 
@@ -614,13 +614,13 @@ test('export backup, clear vault, import backup → all notes restored', async (
   await createNote(page, 'b.md', 'second');
   await createNote(page, 'c.md', 'third');
 
-  // Trigger export via the public API — UI path is the Settings panel
+  // Trigger export via the public API, UI path is the Settings panel
   // "Export JSON" button but the public surface is more deterministic.
   const exported = await page.evaluate(async () => {
     const w = window as any;
     if (!w.__lokl?.exportJSON) {
       // Fall back to UI: open Settings → Export JSON. Returns a Blob via download.
-      throw new Error('window.__lokl.exportJSON not exposed — use Settings UI path');
+      throw new Error('window.__lokl.exportJSON not exposed, use Settings UI path');
     }
     const blob: Blob = await w.__lokl.exportJSON();
     return await blob.text();
@@ -655,7 +655,7 @@ test('export with note in trash, import elsewhere → trash status preserved', a
   await page.getByText('trashed.md').first().click({ button: 'right' });
   await page.getByRole('button', { name: /^delete$|trash/i }).click();
 
-  // Export — exportJSON should include the trashed doc.
+  // Export, exportJSON should include the trashed doc.
   const exported = await page.evaluate(async () => {
     const w = window as any;
     const blob: Blob = await w.__lokl.exportJSON();
@@ -716,8 +716,8 @@ npm run test:e2e -- tests/e2e/backup.spec.ts --headed
 ```
 
 Two unknowns:
-1. **`window.__lokl.exportJSON` / `importJSON` hook** — if not exposed, the test must drive Settings UI ("Export" button → wait for download → save blob). If it IS exposed (look in `src/main.tsx` for `window.__lokl = ...`), the public-API path is much cleaner.
-2. **Trash field name** — the spec assumes `doc.trashed === true`. Cross-check with `src/lib/db.ts` `NoteDoc` interface — if Phase 1 used `deletedAt: number | null` instead, update the assertion.
+1. **`window.__lokl.exportJSON` / `importJSON` hook**: if not exposed, the test must drive Settings UI ("Export" button → wait for download → save blob). If it IS exposed (look in `src/main.tsx` for `window.__lokl = ...`), the public-API path is much cleaner.
+2. **Trash field name**: the spec assumes `doc.trashed === true`. Cross-check with `src/lib/db.ts` `NoteDoc` interface, if Phase 1 used `deletedAt: number | null` instead, update the assertion.
 
 If `window.__lokl` hooks aren't present, add them in a separate small commit (`feat(phase2): expose internal API on window for e2e harness`) GATED to non-production builds: `if (import.meta.env.MODE === 'test' || ...) window.__lokl = { db, exportJSON, importJSON, putNote }`. Surface this addition as DONE_WITH_CONCERNS since it touches production code.
 
@@ -725,12 +725,12 @@ If `window.__lokl` hooks aren't present, add them in a separate small commit (`f
 
 ```bash
 git add tests/e2e/backup.spec.ts
-git commit -m "test(phase2): backup.spec.ts — 3 tests (round-trip + trash preservation + malformed input)"
+git commit -m "test(phase2): backup.spec.ts, 3 tests (round-trip + trash preservation + malformed input)"
 ```
 
 ---
 
-## Task 8 — Update `.gitignore` and final verification
+## Task 8: Update `.gitignore` and final verification
 
 **Files:** Modify `.gitignore`
 
@@ -753,7 +753,7 @@ npm run test:e2e
 ```
 Expected: 9 tests, all passing (or fewer if `.skip()` was applied per Task 5 Step 3 fallback). Capture pass/fail counts.
 
-- [ ] **Step 3: Re-run vitest baseline — must stay green**
+- [ ] **Step 3: Re-run vitest baseline, must stay green**
 
 ```bash
 npm test
@@ -773,12 +773,12 @@ git push -u origin feature/phase2-e2e-playwright
 ```bash
 gh pr create --title "test(phase2): Playwright E2E test infrastructure (first cycle)" --body "$(cat <<'EOF'
 ## Summary
-First Phase 2 cycle — adds Playwright + chromium real-browser harness verifying Phase 1 safety nets.
+First Phase 2 cycle, adds Playwright + chromium real-browser harness verifying Phase 1 safety nets.
 
 - 9 new E2E tests across 3 specs:
-  - **notes-crud** (3) — A1 putNote retry + A2 conflict detection + CRUD round-trip
-  - **trash-restore** (3) — B1/B2 soft-delete → trash → restore → permanent delete
-  - **backup** (3) — JSON export/import round-trip + trash metadata preservation + malformed-input error path
+  - **notes-crud** (3), A1 putNote retry + A2 conflict detection + CRUD round-trip
+  - **trash-restore** (3), B1/B2 soft-delete → trash → restore → permanent delete
+  - **backup** (3), JSON export/import round-trip + trash metadata preservation + malformed-input error path
 - `vitest.config.ts` include glob tightened to `tests/unit/**/*.test.ts` (functional no-op, prevents future capture of `.test.ts` files in `tests/e2e/`).
 - New scripts: `test:e2e` and `test:e2e:install`.
 
@@ -786,14 +786,14 @@ First Phase 2 cycle — adds Playwright + chromium real-browser harness verifyin
 - Lightning auth E2E (cross-origin cookie limitation)
 - Sync (PouchDB → CouchDB) E2E (remote setup required)
 - a11y / perf / error monitoring (separate workstreams from Phase 1 spec)
-- CI workflow (`.github/workflows/e2e.yml`) — wire up after specs stabilize
+- CI workflow (`.github/workflows/e2e.yml`), wire up after specs stabilize
 - firefox / webkit fallback-path coverage
 - mobile chromium
 
 ## Test plan
-- [x] `npm test` (vitest) — unchanged baseline
-- [x] `npm run build` — clean
-- [x] `npm run test:e2e` — N/9 pass (capture actuals)
+- [x] `npm test` (vitest), unchanged baseline
+- [x] `npm run build`: clean
+- [x] `npm run test:e2e`: N/9 pass (capture actuals)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 EOF
@@ -804,8 +804,8 @@ EOF
 
 ## Self-review notes (already applied)
 
-- **Spec coverage** — every spec section maps to tasks: install (Task 1), vitest include (Task 2), playwright.config (Task 3), resetStorage helper (Task 4), 9 specs (Tasks 5-7), .gitignore (Task 8). Out-of-scope items explicitly reflected in PR body.
-- **Placeholder scan** — no TBD/TODO in the plan. Every test file is shown in full. Selector iteration is described concretely with fallback options (skip + DONE_WITH_CONCERNS) when production hooks aren't present.
-- **Type consistency** — `resetStorage(page: Page)` signature consistent across all callsites. `window.__lokl.exportJSON` / `importJSON` / `db` / `putNote` referenced uniformly in Tasks 5-7. `NoteDoc.trashed` field name flagged for cross-check against `src/lib/db.ts` since Phase 1 might use `deletedAt` instead.
-- **Selector fragility** — every test uses regex patterns (`/new\s*(file|note)|^\+$/i`) to tolerate label variation; iteration step is built into Tasks 5-7. Real-DOM grounding is the unavoidable cost of E2E.
-- **Production touch escalation** — if `window.__lokl` doesn't exist, plan calls for a gated debug hook in a separate commit, surfaced as DONE_WITH_CONCERNS to the controller (per spec's "production code stays untouched in this cycle" intent — controller decides whether the small gated hook is acceptable for the test goal).
+- **Spec coverage**: every spec section maps to tasks: install (Task 1), vitest include (Task 2), playwright.config (Task 3), resetStorage helper (Task 4), 9 specs (Tasks 5-7), .gitignore (Task 8). Out-of-scope items explicitly reflected in PR body.
+- **Placeholder scan**: no TBD/TODO in the plan. Every test file is shown in full. Selector iteration is described concretely with fallback options (skip + DONE_WITH_CONCERNS) when production hooks aren't present.
+- **Type consistency**: `resetStorage(page: Page)` signature consistent across all callsites. `window.__lokl.exportJSON` / `importJSON` / `db` / `putNote` referenced uniformly in Tasks 5-7. `NoteDoc.trashed` field name flagged for cross-check against `src/lib/db.ts` since Phase 1 might use `deletedAt` instead.
+- **Selector fragility**: every test uses regex patterns (`/new\s*(file|note)|^\+$/i`) to tolerate label variation; iteration step is built into Tasks 5-7. Real-DOM grounding is the unavoidable cost of E2E.
+- **Production touch escalation**: if `window.__lokl` doesn't exist, plan calls for a gated debug hook in a separate commit, surfaced as DONE_WITH_CONCERNS to the controller (per spec's "production code stays untouched in this cycle" intent, controller decides whether the small gated hook is acceptable for the test goal).

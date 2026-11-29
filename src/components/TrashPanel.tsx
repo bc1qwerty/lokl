@@ -35,7 +35,7 @@ export function TrashPanel() {
   async function act(id: string, op: (id: string) => Promise<TrashAction>) {
     try {
       const result = await op(id);
-      // A sync stopped on the storage limit is waiting out a backoff — space was just freed.
+      // A sync stopped on the storage limit is waiting out a backoff, space was just freed.
       if (op === purgeTrashed && result === 'done') wakeSync();
       if (result === 'not-trashed') toast.info(tf(t.value.msg.alreadyRestored, { name: id }));
       else if (result === 'gone') toast.info(tf(t.value.msg.noLongerInTrash, { name: id }));

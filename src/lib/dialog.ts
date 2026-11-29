@@ -9,7 +9,7 @@ function focusables(root: HTMLElement): HTMLElement[] {
 
 /**
  * Modal behaviour for a dialog element:
- *  - focus moves in when it opens (`[data-autofocus]`, else the first focusable) — the
+ *  - focus moves in when it opens (`[data-autofocus]`, else the first focusable), the
  *    `autofocus` attribute is honoured once per document, so later dialogs opened with
  *    the focus still on the button behind them and typing went nowhere (or into the editor);
  *  - Tab cycles inside instead of walking off into the page behind;

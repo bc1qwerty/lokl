@@ -1,8 +1,8 @@
-# Lokl Data Safety Phase 1 — Implementation Plan
+# Lokl Data Safety Phase 1: Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Harden lokl's data-safety surface so a user cannot lose notes — concurrent save conflicts, accidental deletes, partial writes, quota exhaustion, and silent failures are all neutralized, with Vitest unit tests proving each guarantee.
+**Goal:** Harden lokl's data-safety surface so a user cannot lose notes, concurrent save conflicts, accidental deletes, partial writes, quota exhaustion, and silent failures are all neutralized, with Vitest unit tests proving each guarantee.
 
 **Architecture:** PouchDB is the single source of truth (already migrated). All edits route through retry-aware helpers; conflicts keep both versions; deletes go to a 30-day trash; backups serialize to JSON or ZIP; quota and beforeunload are user-visible. Tests run on `pouchdb-adapter-memory` so each case is isolated and deterministic. CI enforces typecheck + tests + coverage on every push.
 
@@ -62,11 +62,11 @@
 
 ## Task Index
 
-- **Phase D — Test Infrastructure** (D1–D8)
-- **Phase A — Conflict Safety** (A1–A5)
-- **Phase B — Trash + Backup** (B1–B6)
-- **Phase C — Atomicity + Quota** (C1–C7)
-- **Phase X — Dead Code Cleanup** (X1–X3)
+- **Phase D, Test Infrastructure** (D1–D8)
+- **Phase A, Conflict Safety** (A1–A5)
+- **Phase B, Trash + Backup** (B1–B6)
+- **Phase C, Atomicity + Quota** (C1–C7)
+- **Phase X, Dead Code Cleanup** (X1–X3)
 
 Branch lifecycle:
 ```bash
@@ -77,7 +77,7 @@ git checkout -b feature/data-safety-phase1
 
 ---
 
-## Phase D — Test Infrastructure
+## Phase D: Test Infrastructure
 
 ### Task D1: Install Vitest + write smoke test
 
@@ -189,7 +189,7 @@ git commit -m "test(helpers): add per-test in-memory PouchDB factory"
 
 ---
 
-### Task D3: db.ts test — existing API surface (pre-retry)
+### Task D3: db.ts test: existing API surface (pre-retry)
 
 **Files:**
 - Modify: `src/lib/db.ts` (add overridable DB factory)
@@ -498,7 +498,7 @@ cat src/lib/theme.ts src/lib/auth.ts
 
 - [ ] **Step 2: Write minimal tests for whatever is exported**
 
-`theme.test.ts` — verify the public toggle/persist API. `auth.test.ts` — verify state transitions (anonymous → polling → authenticated). Use the signals from `store.ts` to assert.
+`theme.test.ts`: verify the public toggle/persist API. `auth.test.ts`: verify state transitions (anonymous → polling → authenticated). Use the signals from `store.ts` to assert.
 
 Each test file must:
 - import only public exports
@@ -521,7 +521,7 @@ git commit -m "test(theme,auth): cover toggle persistence and auth states"
 
 ---
 
-### Task D8: Sync test scaffolding (state machine only — pre A2)
+### Task D8: Sync test scaffolding (state machine only: pre A2)
 
 **Files:**
 - Create: `tests/unit/sync.test.ts`
@@ -641,7 +641,7 @@ Expected: workflow ends `success`.
 
 ---
 
-## Phase A — Conflict Safety
+## Phase A: Conflict Safety
 
 ### Task A1: putNote retry (TDD)
 
@@ -713,7 +713,7 @@ export async function putNote(id: string, content: string): Promise<void> {
 }
 ```
 
-(Note: `getNote` returns `null` for tombstoned/missing — make sure the legacy `deleted: true` rev is treated as "id taken" by reading raw via `getDB().get(id).catch(...)` inside the retry instead of `getNote`. If that breaks, switch to `getDB().get(id, { latest: true }).catch(e => e.status === 404 ? null : Promise.reject(e))` and adapt the field copy.)
+(Note: `getNote` returns `null` for tombstoned/missing, make sure the legacy `deleted: true` rev is treated as "id taken" by reading raw via `getDB().get(id).catch(...)` inside the retry instead of `getNote`. If that breaks, switch to `getDB().get(id, { latest: true }).catch(e => e.status === 404 ? null : Promise.reject(e))` and adapt the field copy.)
 
 - [ ] **Step 4: Run, expect PASS**
 
@@ -917,7 +917,7 @@ export function ConflictPanel({ onOpen }: Props) {
 
 - [ ] **Step 2: Add to Sidebar**
 
-Edit `src/components/Sidebar.tsx` (current content unknown — append a `<ConflictPanel onOpen={...} />` import + mount near Tags/Backlinks section).
+Edit `src/components/Sidebar.tsx` (current content unknown, append a `<ConflictPanel onOpen={...} />` import + mount near Tags/Backlinks section).
 
 - [ ] **Step 3: i18n strings**
 
@@ -940,7 +940,7 @@ git commit -m "feat(ui): add ConflictPanel for keep-both resolution"
 
 ---
 
-## Phase B — Trash + Backup
+## Phase B: Trash + Backup
 
 ### Task B1: Soft-delete → trash (TDD)
 
@@ -1340,7 +1340,7 @@ git commit -m "feat(ui): add Data section in Settings for export/import"
 
 ---
 
-## Phase C — Atomicity + Quota
+## Phase C: Atomicity + Quota
 
 ### Task C1: Toast system
 
@@ -1435,7 +1435,7 @@ In `app.tsx` autosave effect, replace `console.error('Save failed:', e)` block w
 } catch (e: any) {
   console.error('Save failed:', e);
   if (e?.name === 'QuotaExceededError') {
-    toast.error('Storage full — empty trash to free space');
+    toast.error('Storage full, empty trash to free space');
   } else {
     toast.error(`Save failed: ${e?.message ?? 'unknown'}`);
   }
@@ -1548,7 +1548,7 @@ describe('atomicRename', () => {
 
   it('rolls back if delete fails (simulated)', async () => {
     await putNote('a.md', '1');
-    // Sabotage by removing the doc beforehand so deleteNote 404's silently — verify newPath survives
+    // Sabotage by removing the doc beforehand so deleteNote 404's silently, verify newPath survives
     await atomicRename('a.md', 'c.md');
     expect((await getNote('c.md'))?.content).toBe('1');
   });
@@ -1654,7 +1654,7 @@ async function atomicWrite(dir: FileSystemDirectoryHandle, name: string, content
 await atomicWrite(currentDir, fileName, note.content);
 ```
 
-- [ ] **Step 3: Test atomicity — partial-write must not leave the destination half-written**
+- [ ] **Step 3: Test atomicity, partial-write must not leave the destination half-written**
 
 ```ts
 it('does not leave partial file when temp write fails mid-way', async () => {
@@ -1783,7 +1783,7 @@ git commit -m "feat(quota): banner + hourly estimate monitor"
 
 ---
 
-## Phase X — Dead Code Cleanup
+## Phase X: Dead Code Cleanup
 
 ### Task X1: Remove unused FSAA write paths
 

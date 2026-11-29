@@ -1,4 +1,4 @@
-# Lokl — Data Safety Hardening (Phase 1)
+# Lokl: Data Safety Hardening (Phase 1)
 
 **Date:** 2026-05-25
 **Status:** Approved design
@@ -13,7 +13,7 @@ The next step is **production readiness**, scoped to **data safety and the tests
 
 ## Architecture confirmation
 
-After auditing `src/app.tsx`, `src/lib/{db,sync,store,fs,migrate}.ts`, the source-of-truth is already PouchDB. `vault.value = { mode: 'pouchdb' }` is set after `loadNotes()`. The File System Access API (`fs.ts`) is no longer an active editing channel — it survives only as a migration entry point inside `migrate.ts` (`importFromFSAA` / `exportToFSAA`).
+After auditing `src/app.tsx`, `src/lib/{db,sync,store,fs,migrate}.ts`, the source-of-truth is already PouchDB. `vault.value = { mode: 'pouchdb' }` is set after `loadNotes()`. The File System Access API (`fs.ts`) is no longer an active editing channel, it survives only as a migration entry point inside `migrate.ts` (`importFromFSAA` / `exportToFSAA`).
 
 The `native` / `fallback` modes in `types.ts` and the `writeFile` / `createFile` / `deleteFile` paths in `fs.ts` are dead code. They will be removed as part of this phase.
 
@@ -21,16 +21,16 @@ The `native` / `fallback` modes in `types.ts` and the `writeFile` / `createFile`
 
 Source code audit surfaced these concrete risks. Phase 1 closes all of them:
 
-1. **putNote race** (`db.ts:81-113`) — `get` → `put` window allows 409 on concurrent autosave + sync. No retry, no surface.
-2. **No conflict resolution UI** (`sync.ts`) — PouchDB stores both revisions; user has no way to see or resolve.
-3. **No trash + no restore** (`db.ts:116-124`) — soft-delete only, no recovery path; sync propagates deletions immediately.
-4. **No backup / export channel** — only ad-hoc folder export via migration helper. No JSON dump, no restore.
-5. **Non-atomic writes** (`migrate.ts:65-71`, `fs.ts:220-232`) — partial write on crash; no temp+rename.
-6. **No quota handling** — `QuotaExceededError` silently fails save.
-7. **Silent save failures** (`app.tsx:92-95, 258-263`) — `console.error` only; user has no feedback.
-8. **No beforeunload guard** — dirty state can be lost on tab close during the 1s autosave debounce.
-9. **Non-atomic rename** (`app.tsx:185-206`) — put-new → delete-old can leave duplicates on partial failure.
-10. **Dead code drift** (`fs.ts` write paths, `VaultState.mode` 'native'/'fallback') — invites future bugs.
+1. **putNote race** (`db.ts:81-113`), `get` → `put` window allows 409 on concurrent autosave + sync. No retry, no surface.
+2. **No conflict resolution UI** (`sync.ts`), PouchDB stores both revisions; user has no way to see or resolve.
+3. **No trash + no restore** (`db.ts:116-124`), soft-delete only, no recovery path; sync propagates deletions immediately.
+4. **No backup / export channel**: only ad-hoc folder export via migration helper. No JSON dump, no restore.
+5. **Non-atomic writes** (`migrate.ts:65-71`, `fs.ts:220-232`), partial write on crash; no temp+rename.
+6. **No quota handling**: `QuotaExceededError` silently fails save.
+7. **Silent save failures** (`app.tsx:92-95, 258-263`), `console.error` only; user has no feedback.
+8. **No beforeunload guard**: dirty state can be lost on tab close during the 1s autosave debounce.
+9. **Non-atomic rename** (`app.tsx:185-206`), put-new → delete-old can leave duplicates on partial failure.
+10. **Dead code drift** (`fs.ts` write paths, `VaultState.mode` 'native'/'fallback'), invites future bugs.
 
 ## Approach
 
@@ -40,7 +40,7 @@ Single-cycle, sequential workstreams with a test gate between each:
 
 Each workstream lands its own tests before the next begins. No parallel branches.
 
-## Workstream D — Test infrastructure
+## Workstream D: Test infrastructure
 
 **Tooling**
 - Vitest (Vite 6 native, no extra build step)
@@ -76,7 +76,7 @@ Each workstream lands its own tests before the next begins. No parallel branches
 
 A separate `deploy.yml` runs on `tags/v*` push and deploys `dist/` to gh-pages. Push to `main` no longer deploys automatically.
 
-## Workstream A — Conflict safety
+## Workstream A: Conflict safety
 
 ### A1. putNote retry
 
@@ -126,7 +126,7 @@ export async function listConflicts(): Promise<NoteDoc[]> {
 
 `sync.ts` extends the existing `.on('change', ...)` handler to call a callback whenever a conflicted doc is observed.
 
-### A3. Resolution policy — keep both + notify
+### A3. Resolution policy: keep both + notify
 
 Default and only policy for Phase 1.
 
@@ -134,7 +134,7 @@ When a conflict is detected:
 1. PouchDB already designates a winning revision deterministically (by revision depth, then lexicographic `_rev`). Read the **losing** revision via `getDB().get(id, { rev: conflictRev })`.
 2. Copy the losing content to a sibling note with id `${original_id_without_md} (conflict-${YYYY-MM-DD-HHmmss}).md` and `conflictOf: original_id`.
 3. Remove the losing revision from `_conflicts` via `getDB().remove(id, conflictRev)`.
-4. A toast fires once per detection event: "Conflict resolved — both versions kept. Open Conflicts panel." The toast carries an action that opens `ConflictPanel`.
+4. A toast fires once per detection event: "Conflict resolved, both versions kept. Open Conflicts panel." The toast carries an action that opens `ConflictPanel`.
 
 No automatic merging. No "last write wins" by timestamp. The user's data is never silently discarded.
 
@@ -145,7 +145,7 @@ No automatic merging. No "last write wins" by timestamp. The user's data is neve
 - Lists notes with `conflictOf` set.
 - Actions: Open both, Keep this one only (deletes the other to Trash), Merge manually (opens both in split tabs).
 
-## Workstream B — Trash + backup
+## Workstream B: Trash + backup
 
 ### B1. NoteDoc extension
 
@@ -164,7 +164,7 @@ export interface NoteDoc {
   trashed?: boolean;
   trashedAt?: string;       // ISO 8601
   conflictOf?: string;      // present on kept-both copies
-  deleted?: boolean;        // legacy — migrated on first load
+  deleted?: boolean;        // legacy, migrated on first load
 }
 ```
 
@@ -223,7 +223,7 @@ if (doc.deleted && !doc.trashed) {
 ### B5. TrashPanel component
 
 `src/components/TrashPanel.tsx`:
-- Entry: Sidebar bottom — "🗑 Trash (N)"
+- Entry: Sidebar bottom, "🗑 Trash (N)"
 - Shows path, deletedAt, "Restore" + "Delete forever" actions
 - "Empty trash" bulk action
 
@@ -246,11 +246,11 @@ Import uses A3 keep-both policy: any id collision creates a sibling `(conflict-Y
 ### B7. UI integration
 
 `SettingsPanel.tsx` gains a new "Data" section:
-- Export — JSON / ZIP buttons (auto-named `lokl-backup-YYYY-MM-DD.{json,zip}`)
-- Import — file picker accepting `.json`
+- Export, JSON / ZIP buttons (auto-named `lokl-backup-YYYY-MM-DD.{json,zip}`)
+- Import, file picker accepting `.json`
 - "Empty trash now" shortcut
 
-## Workstream C — Atomicity + quota
+## Workstream C: Atomicity + quota
 
 ### C1. exportToFSAA atomic write
 
@@ -307,7 +307,7 @@ export function startQuotaMonitor(onChange: (ratio: number) => void): () => void
 
 - Polls `navigator.storage.estimate()` on app start and every 1h.
 - Ratio > 0.8: yellow banner. > 0.95: red banner.
-- Banner is a persistent UI element, not a toast — it renders only when the threshold is exceeded and disappears when ratio drops (e.g. after Empty Trash). No re-fire dedup needed since it is declarative state, not a queue event.
+- Banner is a persistent UI element, not a toast, it renders only when the threshold is exceeded and disappears when ratio drops (e.g. after Empty Trash). No re-fire dedup needed since it is declarative state, not a queue event.
 
 ### C4. beforeunload guard
 
