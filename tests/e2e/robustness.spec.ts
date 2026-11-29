@@ -215,7 +215,7 @@ test('an import cut short by a reload is reported on the next start and can be f
 
   // …and the partial vault says what happened instead of opening as if complete
   await expect(page.locator('.sidebar')).toBeVisible({ timeout: 10_000 });
-  await expect(page.locator('.toast', { hasText: 'import was interrupted' })).toBeVisible({ timeout: 5_000 });
+  await expect(page.locator('.toast', { hasText: 'Folder import stopped' })).toBeVisible({ timeout: 5_000 });
   const before = (await noteIds(page)).length;
   expect(before).toBeGreaterThan(50);
   expect(before).toBeLessThan(TOTAL);
@@ -229,7 +229,7 @@ test('an import cut short by a reload is reported on the next start and can be f
   await page.reload();
   await expect(page.locator('.sidebar')).toBeVisible({ timeout: 10_000 });
   await page.waitForTimeout(500);
-  await expect(page.locator('.toast', { hasText: 'import was interrupted' })).toHaveCount(0);
+  await expect(page.locator('.toast', { hasText: 'Folder import stopped' })).toHaveCount(0);
 });
 
 test('"Delete forever" on a trash row names the note and asks first', async ({ page }) => {
