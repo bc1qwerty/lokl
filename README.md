@@ -30,7 +30,7 @@ Because the notes live in browser storage, clearing site data removes them. Expo
 | Install required | Yes (Electron) | No | No (browser) |
 | Works offline | Yes | Limited | Yes (PWA) |
 | Where notes live | Local files | Cloud | Browser (IndexedDB) |
-| Sync | $8/mo | Built-in | Optional, paid (`api.txid.uk`) |
+| Sync | Paid add-on | Built-in | Optional, paid (`api.txid.uk`) |
 | Wiki-links | Yes | No | Yes |
 | Open source | No | No | Yes (MIT) |
 
