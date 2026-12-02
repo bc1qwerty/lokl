@@ -21,27 +21,22 @@ export interface TxidUser {
   csrfToken?: string;
 }
 
-const SDK_URL = 'https://api.txid.uk/txid-auth.js';
-const SDK_CSS = 'https://api.txid.uk/txid-auth.css';
+// The widget is pinned: a versioned address plus its integrity hash, so the browser refuses bytes that differ.
+// It no longer updates by itself. Bump both with archive libs/auth/scripts/pin.mjs, then release.
+// The widget injects its own stylesheet, pinned the same way.
+const SDK_URL = 'https://api.txid.uk/sdk/dd7d5b37f718/txid-auth.js';
+const SDK_SRI = 'sha384-+SSXM9D0atA4CqODrvL0R64tR4DCFJPMEy94TUn9Rgld9trFfUydOOm6L8medYCF';
 let sdkLoaded = false;
 
 export function loadSDK(): Promise<void> {
   if (sdkLoaded) return Promise.resolve();
 
   return new Promise((resolve) => {
-    // CSS
-    if (!document.getElementById('txid-auth-css')) {
-      const link = document.createElement('link');
-      link.id = 'txid-auth-css';
-      link.rel = 'stylesheet';
-      link.href = SDK_CSS;
-      link.crossOrigin = 'anonymous';
-      document.head.appendChild(link);
-    }
-
     // JS
     const script = document.createElement('script');
     script.src = SDK_URL;
+    script.integrity = SDK_SRI;
+    script.crossOrigin = 'anonymous';   // integrity on a cross-origin script needs CORS mode
     script.defer = true;
     script.onload = () => {
       sdkLoaded = true;
