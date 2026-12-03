@@ -1,5 +1,4 @@
 import { t } from '../i18n';
-import { theme, toggleTheme } from '../lib/theme';
 import {
   vault,
   currentFilePath,
@@ -93,15 +92,10 @@ export function Toolbar({ saveStatus, onDailyNote }: Props) {
           aria-pressed={backlinksOpen.value}
           onClick={toggleBacklinks}
         ><Icon name="link" /></button>
-        <div id="txid-auth-mount" style="display:inline-flex" />
         <SyncStatus />
+        {/* The bar ends with login, then the settings gear (same on every txid site). The theme toggle is in Settings. */}
+        <div id="txid-auth-mount" style="display:inline-flex" />
         <button class="toolbar-btn" title={str.settings} aria-label={str.settings} onClick={() => { settingsOpen.value = true; }}><Icon name="settings" /></button>
-        <button
-          class="toolbar-btn"
-          title={theme.value === 'dark' ? str.themeLight : str.themeDark}
-          aria-label={theme.value === 'dark' ? str.themeLight : str.themeDark}
-          onClick={toggleTheme}
-        ><Icon name={theme.value === 'dark' ? 'sun' : 'moon'} /></button>
       </div>
     </div>
   );

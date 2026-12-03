@@ -74,7 +74,7 @@ function seedBackup(): string {
   return JSON.stringify({ version: 1, exportedAt: stamp, notes });
 }
 
-const toolbarRight = (page: Page, i: number) => page.locator('.toolbar-right > button.toolbar-btn').nth(i);   // 0 daily, 1 graph, 2 backlinks, 3 settings, 4 theme
+const toolbarRight = (page: Page, i: number) => page.locator('.toolbar-right > button.toolbar-btn').nth(i);   // 0 daily, 1 graph, 2 backlinks, 3 settings (the theme toggle is inside Settings)
 
 async function seed(page: Page) {
   await page.setViewportSize({ width: 1280, height: 720 });

@@ -1,6 +1,7 @@
 import { settings, updateSettings, settingsOpen, authState, syncState } from '../lib/store';
 import { getUser, openLogin } from '../lib/auth';
 import { SubscriptionPanel } from './SubscriptionPanel';
+import { theme, toggleTheme } from '../lib/theme';
 import { t, tf } from '../i18n';
 import { currentLang, setLang, supportedLangs, langLabels } from '../i18n/index';
 import { exportJSON, exportZIP, importJSON } from '../lib/backup';
@@ -112,6 +113,11 @@ export function SettingsPanel() {
                 {s.editorLineNumbers ? 'ON' : 'OFF'}
               </button>
             </div>
+          </div>
+
+          {/* Moved here from the toolbar: the toolbar ends with login and this panel's gear. */}
+          <div class="settings-row">
+            <button class="btn-secondary" style="width:100%" onClick={toggleTheme}>{theme.value === 'dark' ? t.value.toolbar.themeLight : t.value.toolbar.themeDark}</button>
           </div>
 
           <div class="settings-row">
