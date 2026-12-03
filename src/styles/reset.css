@@ -12,3 +12,10 @@ input { font: inherit; border: none; background: none; color: inherit; outline: 
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+/* Fleet rule (2026-12-03): no scrollbars on touch screens or in the installed app. Scrolling still works; a mouse on a
+   desktop browser keeps them. */
+@media (pointer: coarse), (display-mode: standalone) {
+  * { scrollbar-width: none !important; }
+  *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+}
