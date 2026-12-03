@@ -4,6 +4,7 @@ import { allFilePaths, quickOpenOpen } from '../lib/store';
 import { t } from '../i18n';
 import { useDialog, useSelectedInView } from '../lib/dialog';
 import { nfc } from '../lib/note-path';
+import { Icon } from './Icon';
 
 interface Props {
   onSelect: (path: string) => void;
@@ -54,7 +55,7 @@ export function QuickOpen({ onSelect }: Props) {
     }}>
       <div class="search-dialog" ref={dialogRef} role="dialog" aria-modal="true" aria-label={str.placeholder}>
         <div class="search-input-wrapper">
-          <span class="search-icon">&#128196;</span>
+          <span class="search-icon"><Icon name="file" /></span>
           <input
             ref={inputRef}
             class="search-input"

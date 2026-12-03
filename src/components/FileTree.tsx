@@ -4,6 +4,7 @@ import type { RefObject } from 'preact';
 import { currentFilePath, contextMenu } from '../lib/store';
 import { t } from '../i18n';
 import type { FileEntry } from '../types';
+import { Icon } from './Icon';
 
 interface Props {
   entries: FileEntry[];
@@ -200,7 +201,7 @@ function FileTreeItem({ entry, depth, onFileClick }: { entry: FileEntry; depth: 
       onKeyDown={(e) => handleKey(e, () => onFileClick(entry.path))}
       onContextMenu={handleContext}
     >
-      <span class="tree-item-icon">&#128196;</span>
+      <span class="tree-item-icon"><Icon name="file" size={13} /></span>
       <span class="tree-item-name">{displayName}</span>
       {more}
     </div>

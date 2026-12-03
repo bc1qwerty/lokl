@@ -4,6 +4,7 @@ import { search } from '../lib/search';
 import { searchOpen } from '../lib/store';
 import { t } from '../i18n';
 import { useDialog, useSelectedInView } from '../lib/dialog';
+import { Icon } from './Icon';
 
 interface Props {
   onSelect: (path: string) => void;
@@ -60,7 +61,7 @@ export function SearchDialog({ onSelect }: Props) {
     <div class="search-overlay" onClick={handleOverlayClick}>
       <div class="search-dialog" ref={dialogRef} role="dialog" aria-modal="true" aria-label={str.placeholder}>
         <div class="search-input-wrapper">
-          <span class="search-icon">&#128269;</span>
+          <span class="search-icon"><Icon name="search" /></span>
           <input
             ref={inputRef}
             class="search-input"

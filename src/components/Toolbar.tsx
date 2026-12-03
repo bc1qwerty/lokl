@@ -13,6 +13,7 @@ import {
 } from '../lib/store';
 import { SyncStatus } from './SyncStatus';
 import type { ViewMode } from '../types';
+import { Icon } from './Icon';
 
 interface Props {
   saveStatus: 'clean' | 'dirty' | 'saving' | 'saved';
@@ -47,7 +48,7 @@ export function Toolbar({ saveStatus, onDailyNote }: Props) {
           aria-expanded={sidebarOpen.value}
           aria-pressed={sidebarOpen.value}
           onClick={toggleSidebar}
-        >&#9776;</button>
+        ><Icon name="menu" /></button>
         <div class="breadcrumb">
           <span>{vaultName}</span>
           {parts.map((part, i) => (
@@ -82,8 +83,8 @@ export function Toolbar({ saveStatus, onDailyNote }: Props) {
       </div>
 
       <div class="toolbar-right">
-        <button class="toolbar-btn" title={str.dailyNote} aria-label={str.dailyNote} onClick={onDailyNote}>&#128197;</button>
-        <button class="toolbar-btn" title={str.toggleGraph} aria-label={str.toggleGraph} onClick={() => { graphOpen.value = true; }}>&#9673;</button>
+        <button class="toolbar-btn" title={str.dailyNote} aria-label={str.dailyNote} onClick={onDailyNote}><Icon name="calendar" /></button>
+        <button class="toolbar-btn" title={str.toggleGraph} aria-label={str.toggleGraph} onClick={() => { graphOpen.value = true; }}><Icon name="graph" /></button>
         <button
           class={`toolbar-btn${backlinksOpen.value ? ' active' : ''}`}
           title={str.toggleBacklinks}
@@ -91,16 +92,16 @@ export function Toolbar({ saveStatus, onDailyNote }: Props) {
           aria-expanded={backlinksOpen.value}
           aria-pressed={backlinksOpen.value}
           onClick={toggleBacklinks}
-        >&#128279;</button>
+        ><Icon name="link" /></button>
         <div id="txid-auth-mount" style="display:inline-flex" />
         <SyncStatus />
-        <button class="toolbar-btn" title={str.settings} aria-label={str.settings} onClick={() => { settingsOpen.value = true; }}>&#9881;</button>
+        <button class="toolbar-btn" title={str.settings} aria-label={str.settings} onClick={() => { settingsOpen.value = true; }}><Icon name="settings" /></button>
         <button
           class="toolbar-btn"
           title={theme.value === 'dark' ? str.themeLight : str.themeDark}
           aria-label={theme.value === 'dark' ? str.themeLight : str.themeDark}
           onClick={toggleTheme}
-        >{theme.value === 'dark' ? '\u2600' : '\uD83C\uDF19'}</button>
+        ><Icon name={theme.value === 'dark' ? 'sun' : 'moon'} /></button>
       </div>
     </div>
   );

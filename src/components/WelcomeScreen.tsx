@@ -2,6 +2,7 @@ import { useSignal } from '@preact/signals';
 import { t, tf } from '../i18n';
 import { importFromFSAA, describeImport, announceImport, isNativeSupported } from '../lib/migrate';
 import { toast } from '../lib/toast';
+import { Icon } from './Icon';
 
 interface Props {
   onLoadComplete: () => Promise<void>;
@@ -128,10 +129,10 @@ export function WelcomeScreen({ onLoadComplete }: Props) {
       )}
 
       <div class="welcome-features">
-        <div class="welcome-feature"><span class="welcome-feature-icon">&#9889;</span>{str.features.offline}</div>
-        <div class="welcome-feature"><span class="welcome-feature-icon">&#128279;</span>{str.features.wikilinks}</div>
-        <div class="welcome-feature"><span class="welcome-feature-icon">&#128269;</span>{str.features.search}</div>
-        <div class="welcome-feature"><span class="welcome-feature-icon">&#128274;</span>{str.features.privacy}</div>
+        <div class="welcome-feature"><span class="welcome-feature-icon"><Icon name="zap" size={14} /></span>{str.features.offline}</div>
+        <div class="welcome-feature"><span class="welcome-feature-icon"><Icon name="link" size={14} /></span>{str.features.wikilinks}</div>
+        <div class="welcome-feature"><span class="welcome-feature-icon"><Icon name="search" size={14} /></span>{str.features.search}</div>
+        <div class="welcome-feature"><span class="welcome-feature-icon"><Icon name="lock" size={14} /></span>{str.features.privacy}</div>
       </div>
     </main>
   );
