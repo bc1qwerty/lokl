@@ -89,7 +89,7 @@ const ja: Locale = {
     newFileHere: 'ここに新規ファイル',
   },
   settings: {
-    title: '設定', tip: 'チップを送る',
+    title: '設定', tip: 'チップを送る', install: 'アプリをインストール',
     fontSize: 'フォントサイズ',
     sortBy: 'ファイル並び替え',
     sortName: '名前',

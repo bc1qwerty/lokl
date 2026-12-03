@@ -87,7 +87,7 @@ export const en = {
     newFileHere: 'New file here',
   },
   settings: {
-    title: 'Settings', tip: 'Send a tip',
+    title: 'Settings', tip: 'Send a tip', install: 'Install app',
     fontSize: 'Font size',
     sortBy: 'Sort files by',
     sortName: 'Name',

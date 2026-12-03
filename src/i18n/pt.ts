@@ -23,7 +23,7 @@ const pt: Locale = {
   graph: { title: 'Visão de Grafo', noData: 'Nenhuma conexão encontrada', close: 'Fechar' },
   tags: { title: 'Tags', none: 'Sem tags', clearFilter: 'Limpar filtro' },
   contextMenu: { rename: 'Renomear', delete: 'Excluir', duplicateFile: 'Duplicar', copyPath: 'Copiar caminho', newFileHere: 'Novo arquivo aqui' },
-  settings: { title: 'Configurações', tip: 'Enviar gorjeta', fontSize: 'Tamanho da fonte', sortBy: 'Ordenar arquivos', sortName: 'Nome', sortModified: 'Modificado', lineNumbers: 'Números de linha', language: 'Idioma', close: 'Fechar', data: { title: "Dados", exportJson: "Exportar JSON", exportZip: "Exportar ZIP", importJson: "Importar JSON", emptyTrash: "Esvaziar lixeira", trashEmpty: "A lixeira já está vazia.", emptyTrashConfirm: "Excluir permanentemente {n} notas? Isso não pode ser desfeito.", purgedCount: "{n} notas excluídas." } },
+  settings: { title: 'Configurações', tip: 'Enviar gorjeta', install: 'Instalar app', fontSize: 'Tamanho da fonte', sortBy: 'Ordenar arquivos', sortName: 'Nome', sortModified: 'Modificado', lineNumbers: 'Números de linha', language: 'Idioma', close: 'Fechar', data: { title: "Dados", exportJson: "Exportar JSON", exportZip: "Exportar ZIP", importJson: "Importar JSON", emptyTrash: "Esvaziar lixeira", trashEmpty: "A lixeira já está vazia.", emptyTrashConfirm: "Excluir permanentemente {n} notas? Isso não pode ser desfeito.", purgedCount: "{n} notas excluídas." } },
   dailyNote: { created: 'Nota diária criada' },
   common: { cancel: 'Cancelar', confirm: 'Confirmar', close: 'Fechar', delete: 'Excluir', rename: 'Renomear', create: 'Criar' },
   conflicts: { title: "Conflitos", openOriginal: "abrir original", discard: "descartar" },
