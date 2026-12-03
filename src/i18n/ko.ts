@@ -89,7 +89,7 @@ const ko: Locale = {
     newFileHere: '여기에 새 파일',
   },
   settings: {
-    title: '설정',
+    title: '설정', tip: '팁 보내기',
     fontSize: '글꼴 크기',
     sortBy: '파일 정렬',
     sortName: '이름',

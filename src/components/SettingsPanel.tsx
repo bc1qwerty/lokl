@@ -229,6 +229,11 @@ export function SettingsPanel() {
               toast.success(t.value.settings.data.purgedCount.replace('{n}', String(purged)));
             }}>{str.data.emptyTrash}</button>
           </div>
+
+          <div class="settings-divider" style="border-top:1px solid var(--border); margin:12px 0" />
+
+          <a class="btn-secondary" style="display:block; text-align:center; text-decoration:none"
+            href={`https://api.txid.uk/tip?src=lokl&lang=${currentLang.value}`} target="_blank" rel="noopener">{str.tip}</a>
         </div>
       </div>
     </div>

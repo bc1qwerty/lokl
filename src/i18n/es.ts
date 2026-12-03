@@ -23,7 +23,7 @@ const es: Locale = {
   graph: { title: 'Vista de Grafo', noData: 'No se encontraron conexiones', close: 'Cerrar' },
   tags: { title: 'Etiquetas', none: 'Sin etiquetas', clearFilter: 'Limpiar filtro' },
   contextMenu: { rename: 'Renombrar', delete: 'Eliminar', duplicateFile: 'Duplicar', copyPath: 'Copiar ruta', newFileHere: 'Nuevo archivo aquí' },
-  settings: { title: 'Ajustes', fontSize: 'Tamaño de fuente', sortBy: 'Ordenar archivos', sortName: 'Nombre', sortModified: 'Modificado', lineNumbers: 'Números de línea', language: 'Idioma', close: 'Cerrar', data: { title: "Datos", exportJson: "Exportar JSON", exportZip: "Exportar ZIP", importJson: "Importar JSON", emptyTrash: "Vaciar papelera", trashEmpty: "La papelera ya está vacía.", emptyTrashConfirm: "¿Eliminar definitivamente {n} notas? Esto no se puede deshacer.", purgedCount: "{n} notas eliminadas." } },
+  settings: { title: 'Ajustes', tip: 'Enviar propina', fontSize: 'Tamaño de fuente', sortBy: 'Ordenar archivos', sortName: 'Nombre', sortModified: 'Modificado', lineNumbers: 'Números de línea', language: 'Idioma', close: 'Cerrar', data: { title: "Datos", exportJson: "Exportar JSON", exportZip: "Exportar ZIP", importJson: "Importar JSON", emptyTrash: "Vaciar papelera", trashEmpty: "La papelera ya está vacía.", emptyTrashConfirm: "¿Eliminar definitivamente {n} notas? Esto no se puede deshacer.", purgedCount: "{n} notas eliminadas." } },
   dailyNote: { created: 'Nota diaria creada' },
   common: { cancel: 'Cancelar', confirm: 'Confirmar', close: 'Cerrar', delete: 'Eliminar', rename: 'Renombrar', create: 'Crear' },
   conflicts: { title: "Conflictos", openOriginal: "abrir original", discard: "descartar" },
