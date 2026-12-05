@@ -145,8 +145,8 @@ export function SettingsPanel() {
             <div class="settings-control" role="group" aria-labelledby="set-account" style="flex-direction:column; align-items:flex-end; gap:4px">
               {authState.value.status === 'authenticated' ? (
                 <>
-                  <span style="font-size:12px; color:var(--text-primary)">
-                    {authState.value.pubkey?.slice(0, 8)}...{authState.value.pubkey?.slice(-4)}
+                  <span style="font-size:12px; color:var(--text-primary)" title={authState.value.pubkey}>
+                    {getUser()?.displayName || `${authState.value.pubkey?.slice(0, 8)}...${authState.value.pubkey?.slice(-4)}`}
                   </span>
                   <span style="font-size:11px; color:var(--text-muted)">{m.loggedIn}</span>
                 </>

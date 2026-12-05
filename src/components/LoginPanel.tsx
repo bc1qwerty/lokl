@@ -1,9 +1,8 @@
 import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 import { authState } from '../lib/store';
-import { loadSDK, openLogin, getUser, onAuthChange, type TxidUser } from '../lib/auth';
+import { loadSDK, getUser, onAuthChange, type TxidUser } from '../lib/auth';
 // sync is gated by subscription, not auto-started on login
-import { t } from '../i18n';
 
 export function LoginPanel() {
   const ready = useSignal(false);
@@ -31,26 +30,10 @@ export function LoginPanel() {
     });
   }, []);
 
-  const auth = authState.value;
-
-  if (!ready.value) return null;
-
-  if (auth.status === 'authenticated') {
-    const short = auth.pubkey ? auth.pubkey.slice(0, 8) + '...' + auth.pubkey.slice(-4) : '';
-    return (
-      <div class="login-panel" style="padding:4px 0">
-        <span style="font-size:11px; color:var(--text-muted)" title={auth.pubkey}>{short}</span>
-      </div>
-    );
-  }
-
-  return (
-    <div class="login-panel" style="padding:4px 0">
-      <button
-        class="btn-primary"
-        style="font-size:11px; padding:3px 8px; width:100%"
-        onClick={openLogin}
-      >{t.value.msg.loginLightning}</button>
-    </div>
-  );
+  // Nothing to draw: the toolbar's txid widget (#txid-auth-mount) is the login button and the
+  // account menu, the same as on every txid site. This component only mirrors the SDK session
+  // into authState, which sync and Settings read. It used to also print a cut-down pubkey here,
+  // a second account display under Trash.
+  void ready.value;
+  return null;
 }
