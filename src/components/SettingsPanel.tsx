@@ -16,6 +16,7 @@ import { useSignal } from '@preact/signals';
 import { installOffer, install } from '../lib/install';
 import { useRef } from 'preact/hooks';
 import { useDialog } from '../lib/dialog';
+import { Icon } from './Icon';
 
 function download(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
@@ -240,12 +241,12 @@ export function SettingsPanel() {
           <div class="settings-divider" style="border-top:1px solid var(--border); margin:12px 0" />
 
           {installOffer.value && (
-            <button class="btn-secondary settings-install" style="display:block; width:100%; margin-bottom:8px" onClick={() => { settingsOpen.value = false; install(); }}>{str.install}</button>
+            <button class="btn-secondary settings-install" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-bottom:8px" onClick={() => { settingsOpen.value = false; install(); }}><Icon name="download" /><span>{str.install}</span></button>
           )}
-          <a class="btn-secondary" style="display:block; text-align:center; text-decoration:none"
-            href={`https://api.txid.uk/tip?src=lokl&lang=${currentLang.value}`} target="_blank" rel="noopener">{str.tip}</a>
-          <a class="btn-secondary" style="display:block; text-align:center; text-decoration:none; margin-top:8px"
-            href={`https://api.txid.uk/contact?src=lokl&lang=${currentLang.value}`} target="_blank" rel="noopener">{str.contact}</a>
+          <a class="btn-secondary" style="display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none"
+            href={`https://api.txid.uk/tip?src=lokl&lang=${currentLang.value}`} target="_blank" rel="noopener"><Icon name="coins" /><span>{str.tip}</span></a>
+          <a class="btn-secondary" style="display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; margin-top:8px"
+            href={`https://api.txid.uk/contact?src=lokl&lang=${currentLang.value}`} target="_blank" rel="noopener"><Icon name="message" /><span>{str.contact}</span></a>
         </div>
       </div>
     </div>
