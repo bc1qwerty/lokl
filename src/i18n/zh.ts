@@ -23,7 +23,7 @@ const zh: Locale = {
   graph: { title: '图谱视图', noData: '未找到连接', close: '关闭' },
   tags: { title: '标签', none: '无标签', clearFilter: '清除筛选' },
   contextMenu: { rename: '重命名', delete: '删除', duplicateFile: '复制', copyPath: '复制路径', newFileHere: '在此新建文件' },
-  settings: { title: '设置', tip: '打赏', install: '安装应用', fontSize: '字体大小', sortBy: '文件排序', sortName: '名称', sortModified: '修改时间', lineNumbers: '行号', language: '语言', close: '关闭', data: { title: "数据", exportJson: "导出 JSON", exportZip: "导出 ZIP", importJson: "导入 JSON", emptyTrash: "清空回收站", trashEmpty: "回收站已经是空的。", emptyTrashConfirm: "永久删除 {n} 篇笔记？此操作无法撤销。", purgedCount: "已清除 {n} 篇笔记。" } },
+  settings: { title: '设置', tip: '打赏', contact: '联系我们', install: '安装应用', fontSize: '字体大小', sortBy: '文件排序', sortName: '名称', sortModified: '修改时间', lineNumbers: '行号', language: '语言', close: '关闭', data: { title: "数据", exportJson: "导出 JSON", exportZip: "导出 ZIP", importJson: "导入 JSON", emptyTrash: "清空回收站", trashEmpty: "回收站已经是空的。", emptyTrashConfirm: "永久删除 {n} 篇笔记？此操作无法撤销。", purgedCount: "已清除 {n} 篇笔记。" } },
   dailyNote: { created: '已创建每日笔记' },
   common: { cancel: '取消', confirm: '确认', close: '关闭', delete: '删除', rename: '重命名', create: '创建' },
   conflicts: { title: "冲突", openOriginal: "打开原笔记", discard: "丢弃" },

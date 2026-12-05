@@ -244,6 +244,8 @@ export function SettingsPanel() {
           )}
           <a class="btn-secondary" style="display:block; text-align:center; text-decoration:none"
             href={`https://api.txid.uk/tip?src=lokl&lang=${currentLang.value}`} target="_blank" rel="noopener">{str.tip}</a>
+          <a class="btn-secondary" style="display:block; text-align:center; text-decoration:none; margin-top:8px"
+            href={`https://api.txid.uk/contact?src=lokl&lang=${currentLang.value}`} target="_blank" rel="noopener">{str.contact}</a>
         </div>
       </div>
     </div>
