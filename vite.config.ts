@@ -20,7 +20,7 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Lokl, Local Knowledge Base',
+        name: 'Lokl',
         short_name: 'Lokl',
         description: 'Browser-based, offline-first personal knowledge base. Your files stay on your device unless you turn on sync.',
         theme_color: '#0d1117',
