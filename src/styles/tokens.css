@@ -36,7 +36,7 @@
   --border: #d0d7de;
   --border-light: #e6edf3;
   --text-primary: #1f2328;
-  --text-secondary: #656d76;
+  --text-secondary: #5f6770; /* #656d76 was 4.49:1 on --bg-inset (secondary buttons) */
   --text-muted: #646b74; /* 2026-11-12: #8b949e 는 흰 바탕 3.1:1, 세 배경 모두 4.5:1 이상 */
   --accent: #0969da;
   --accent-hover: #0550ae;

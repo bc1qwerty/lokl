@@ -46,7 +46,8 @@ export function Sidebar({ onFileClick, onNewFile, children }: Props) {
         />
       </div>
 
-      <div class="file-tree" role="tree" aria-label={str.files} ref={treeRef}>
+      {/* role="tree" needs treeitem children: an empty vault shows a line of text, so the role waits for files. */}
+      <div class="file-tree" role={fileTree.value.length > 0 ? 'tree' : undefined} aria-label={fileTree.value.length > 0 ? str.files : undefined} ref={treeRef}>
         {fileTree.value.length > 0 ? (
           <FileTree entries={sortTree(fileTree.value, settings.value.sortBy)} onFileClick={onFileClick} />
         ) : (

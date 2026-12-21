@@ -38,7 +38,7 @@ export function Toolbar({ saveStatus, onDailyNote }: Props) {
   const parts = filePath.split('/').filter(Boolean);
 
   return (
-    <div class="toolbar">
+    <header class="toolbar">
       <div class="toolbar-left">
         <button
           class={`toolbar-btn${sidebarOpen.value ? ' active' : ''}`}
@@ -97,6 +97,6 @@ export function Toolbar({ saveStatus, onDailyNote }: Props) {
         <div id="txid-auth-mount" style="display:inline-flex" />
         <button class="toolbar-btn" title={str.settings} aria-label={str.settings} onClick={() => { settingsOpen.value = true; }}><Icon name="settings" /></button>
       </div>
-    </div>
+    </header>
   );
 }
