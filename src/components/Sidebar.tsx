@@ -21,7 +21,7 @@ export function Sidebar({ onFileClick, onNewFile, children }: Props) {
   return (
     // A closed sidebar is only 0px wide: its rows and buttons stayed in the tab order (and in the
     // accessibility tree), so Tab walked through things nobody could see. `inert` takes them out.
-    <aside class="sidebar" inert={!sidebarOpen.value}>
+    <aside class="sidebar" aria-label={str.files} inert={!sidebarOpen.value}>
       <div class="sidebar-header">
         <h2>{v?.name || 'Lokl'}</h2>
         <div class="sidebar-actions">

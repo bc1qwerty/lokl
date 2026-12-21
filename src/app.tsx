@@ -82,7 +82,7 @@ function NameDialog({ title, placeholder, confirm, value, select, onInput, onCon
       if ((e.target as HTMLElement).classList.contains('new-file-overlay')) onClose();
     }}>
       <div class="new-file-dialog" ref={ref} role="dialog" aria-modal="true" aria-label={title}>
-        <h3>{title}</h3>
+        <h2>{title}</h2>
         <input class="new-file-input" type="text" placeholder={placeholder} aria-label={title}
           data-autofocus
           value={value}
@@ -568,10 +568,10 @@ export function App() {
         <div class="drawer-backdrop" onClick={() => { sidebarOpen.value = false; backlinksOpen.value = false; }} />
       )}
 
-      <div class="backlinks-panel-wrapper" inert={!backlinksOpen.value} style={backlinksOpen.value ? '' : 'width:0;overflow:hidden'}>
+      <aside class="backlinks-panel-wrapper" aria-label={t.value.backlinks.title} inert={!backlinksOpen.value} style={backlinksOpen.value ? '' : 'width:0;overflow:hidden'}>
         <BacklinksPanel onNavigate={handleNavigate} />
         <TagsPanel onFileClick={handleFileClick} />
-      </div>
+      </aside>
 
       <ContextMenu
         onRename={handleRename}

@@ -257,7 +257,7 @@
   box-shadow: var(--shadow-lg);
   padding: 20px;
 }
-.new-file-dialog h3 {
+.new-file-dialog h2 {
   font-size: 15px;
   margin-bottom: 12px;
 }
