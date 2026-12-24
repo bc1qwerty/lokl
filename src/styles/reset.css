@@ -8,10 +8,6 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 input { font: inherit; border: none; background: none; color: inherit; outline: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 ::selection { background: var(--accent); color: var(--bg); }
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
 
 /* Fleet rule (2026-12-03): no scrollbars on touch screens or in the installed app. Scrolling still works; a mouse on a
    desktop browser keeps them. */
@@ -20,6 +16,13 @@ input { font: inherit; border: none; background: none; color: inherit; outline: 
    code, panels: otherwise nothing says there is more) and hide it on touch screens and in the installed app. */
 html, body { scrollbar-width: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+/* Scrollbars (2026-12-24): inner panes get a thin bar, seen only while they scroll (a script marks them .is-scrolling).
+   The same rule as the login widget's (api.txid.uk txid-auth.css), for the screens that do not load it. */
+:root{--txid-sb:rgba(139,148,158,.55)}
+[data-theme='light']{--txid-sb:rgba(90,97,105,.5)}
+*{scrollbar-width:thin;scrollbar-color:transparent transparent}
+.is-scrolling{scrollbar-color:var(--txid-sb) transparent}
+@supports not (scrollbar-color:red blue){*::-webkit-scrollbar{width:6px;height:6px;background:transparent}*::-webkit-scrollbar-thumb{background:transparent;border-radius:3px}.is-scrolling::-webkit-scrollbar-thumb{background:var(--txid-sb)}}
 @media (pointer: coarse), (display-mode: standalone) {
   * { scrollbar-width: none !important; }
   *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }

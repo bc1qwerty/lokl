@@ -2,6 +2,7 @@ import { render } from 'preact';
 import { App } from './app';
 import { t } from './i18n';
 import './lib/install';
+import './lib/scrollbars';
 import './styles/reset.css';
 import './styles/tokens.css';
 import './styles/layout.css';
