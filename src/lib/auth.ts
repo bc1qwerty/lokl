@@ -24,8 +24,8 @@ export interface TxidUser {
 // The widget is pinned: a versioned address plus its integrity hash, so the browser refuses bytes that differ.
 // It no longer updates by itself. Bump both with archive libs/auth/scripts/pin.mjs, then release.
 // The widget injects its own stylesheet, pinned the same way.
-const SDK_URL = 'https://api.txid.uk/sdk/74f433559bcf/txid-auth.js';
-const SDK_SRI = 'sha384-7FS8rUr51fymSUuIyCF7cfr1yz7el2cIi1vphZVNHdObtiG40hbliJLNajDqf+Si';
+const SDK_URL = 'https://api.txid.uk/sdk/156877a9da2a/txid-auth.js';
+const SDK_SRI = 'sha384-0m0P62NL4rxlVYMi49Qek/pICl8d/2NywTgi4OAmmD/cL+5IIvtOgyJhQUX12LyT';
 let sdkLoaded = false;
 
 export function loadSDK(): Promise<void> {
